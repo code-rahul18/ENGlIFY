@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="englifyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="60%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#EF4444" />
+    </linearGradient>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#4F46E5" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background Pill / Shield -->
+  <rect x="6" y="6" width="88" height="88" rx="26" fill="url(#englifyGrad)" filter="url(#glow)"/>
+  
+  <!-- Subtle inner ambient highlight -->
+  <rect x="7" y="7" width="86" height="86" rx="25" stroke="white" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Stylized "E" with Open Book & Speech Bubble Geometry -->
+  <rect x="26" y="24" width="10" height="52" rx="5" fill="white"/>
+  <path d="M26 29C26 26.2386 28.2386 24 31 24H68C70.7614 24 73 26.2386 73 29C73 31.7614 70.7614 34 68 34H31C28.2386 34 26 31.7614 26 29Z" fill="white"/>
+  <path d="M26 50C26 47.2386 28.2386 45 31 45H58C60.7614 45 63 47.2386 63 50C63 52.7614 60.7614 55 58 55H31C28.2386 55 26 52.7614 26 50Z" fill="white"/>
+  <path d="M26 71C26 68.2386 28.2386 66 31 66H70C72.7614 66 75 68.2386 75 71C75 73.7614 72.7614 76 70 76H31C28.2386 76 26 73.7614 26 71Z" fill="white"/>
+  <circle cx="75" cy="24" r="5" fill="url(#accentGrad)"/>
+</svg>

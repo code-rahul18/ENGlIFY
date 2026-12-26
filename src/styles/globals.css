@@ -1,0 +1,732 @@
+@import './designTokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: var(--app-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    @apply min-h-screen antialiased transition-colors duration-300 selection:bg-cyan-500/25;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* Paper theme text & contrast helpers */
+[data-theme='paper'] .text-white {
+  color: #1f1a14 !important;
+}
+[data-theme='paper'] .text-slate-100,
+[data-theme='paper'] .text-slate-200 {
+  color: #29221a !important;
+}
+[data-theme='paper'] .text-slate-300,
+[data-theme='paper'] .text-slate-400 {
+  color: #5c5042 !important;
+}
+[data-theme='paper'] .bg-white\/\[0\.04\],
+[data-theme='paper'] .bg-white\/\[0\.05\],
+[data-theme='paper'] .bg-white\/\[0\.06\],
+[data-theme='paper'] .bg-white\/5,
+[data-theme='paper'] .bg-white\/10 {
+  background-color: rgba(120, 95, 65, 0.08) !important;
+}
+[data-theme='paper'] .border-white\/10,
+[data-theme='paper'] .border-white\/15 {
+  border-color: rgba(120, 95, 65, 0.2) !important;
+}
+[data-theme='paper'] .text-orange-200\/85,
+[data-theme='paper'] .text-orange-200\/90,
+[data-theme='paper'] .text-orange-300 {
+  color: #b45309 !important;
+}
+[data-theme='paper'] .text-cyan-300,
+[data-theme='paper'] .text-cyan-200 {
+  color: #0e7490 !important;
+}
+[data-theme='paper'] .text-emerald-300,
+[data-theme='paper'] .text-emerald-400 {
+  color: #047857 !important;
+}
+[data-theme='paper'] .text-purple-300,
+[data-theme='paper'] .text-purple-200 {
+  color: #6d28d9 !important;
+}
+[data-theme='paper'] .text-red-300,
+[data-theme='paper'] .text-red-400 {
+  color: #b91c1c !important;
+}
+[data-theme='paper'] aside,
+[data-theme='paper'] header,
+[data-theme='paper'] nav {
+  background-color: rgba(244, 239, 230, 0.92) !important;
+}
+
+/* 3D Flip Card Styles for Vocabulary Flashcards */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Interactive Clickable Word Highlight */
+.smart-word-token {
+  @apply cursor-pointer rounded-md px-1.5 py-0.5 transition-all duration-150 inline-block;
+}
+
+.smart-word-token:hover {
+  @apply bg-cyan-500/20 text-cyan-300 shadow-sm;
+}
+
+[data-theme='paper'] .smart-word-token:hover {
+  background-color: rgba(14, 116, 144, 0.14);
+  color: #0e7490;
+}
+
+/* Fluid / Florida UI Card Surface & Motion */
+.fluid-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+}
+
+.fluid-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme='paper'] .fluid-card {
+  box-shadow: 0 12px 30px -15px rgba(80, 60, 30, 0.15);
+}
+[data-theme='paper'] .fluid-card:hover {
+  border-color: rgba(120, 95, 65, 0.35);
+  box-shadow: 0 18px 36px -14px rgba(80, 60, 30, 0.22);
+}
+
+/* Open Book Page Surface */
+.book-page-shell {
+  position: relative;
+  border-radius: 1.75rem;
+  background: var(--book-bg);
+  border: 1px solid var(--book-border);
+  color: var(--book-ink);
+  box-shadow: 0 25px 60px -25px rgba(0, 0, 0, 0.75);
+}
+
+.book-page-shell::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  border-top-left-radius: 1.75rem;
+  border-bottom-left-radius: 1.75rem;
+  background: linear-gradient(180deg, var(--book-spine), transparent 85%);
+}
+
+[data-theme='paper'] .book-page-shell {
+  box-shadow: 0 20px 50px -20px rgba(70, 50, 20, 0.18), -6px 0 0 0 rgba(180, 145, 100, 0.25);
+}
+
+/* Authentic Maplitho Cream Bulk Paper Book Sheet (ONLY in Paper Book theme) */
+[data-theme='paper'] .maplitho-book-sheet {
+  position: relative;
+  border-radius: 0.5rem 1.15rem 1.15rem 0.5rem;
+  background-color: var(--maplitho-paper, #fbf5e6);
+  background-image:
+    linear-gradient(90deg, rgba(112, 84, 48, 0.09) 0%, rgba(112, 84, 48, 0.02) 2.5%, transparent 6%),
+    radial-gradient(rgba(120, 92, 54, 0.035) 1px, transparent 0);
+  background-size: 100% 100%, 18px 18px;
+  border: 1px solid rgba(130, 102, 65, 0.28);
+  color: var(--maplitho-ink, #1f1912);
+  box-shadow:
+    inset 18px 0 28px -20px rgba(92, 66, 34, 0.22),
+    4px 0 0 -1px #f2e8d0,
+    5px 0 0 -1px rgba(120, 95, 60, 0.26),
+    8px 0 0 -2px #eadcc0,
+    9px 0 0 -2px rgba(120, 95, 60, 0.22),
+    12px 0 0 -3px #e1cfac,
+    13px 0 0 -3px rgba(120, 95, 60, 0.18),
+    0 4px 0 -1px #f1e6ce,
+    0 5px 0 -1px rgba(120, 95, 60, 0.22),
+    0 8px 0 -2px #e5d5b6,
+    0 24px 55px -16px rgba(0, 0, 0, 0.48);
+}
+
+[data-theme='paper'] .maplitho-book-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  background: linear-gradient(90deg, rgba(105, 75, 40, 0.22), rgba(105, 75, 40, 0.04) 70%, transparent);
+  pointer-events: none;
+}
+
+[data-theme='paper'] .maplitho-book-sheet .smart-word-token {
+  color: #1f1912 !important;
+  padding: 0.05rem 0.2rem;
+  border-radius: 0.25rem;
+}
+
+[data-theme='paper'] .maplitho-book-sheet .smart-word-token:hover {
+  background-color: rgba(154, 52, 18, 0.13) !important;
+  color: #9a3412 !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(154, 52, 18, 0.45);
+  text-underline-offset: 3px;
+}
+
+/* Non-paper themes: .maplitho-book-sheet uses the selected dark/colored theme palette */
+:root:not([data-theme='paper']) .maplitho-book-sheet {
+  position: relative;
+  border-radius: 1.5rem;
+  background: var(--book-bg);
+  border: 1px solid var(--book-border);
+  color: var(--book-ink);
+  box-shadow: 0 25px 60px -25px rgba(0, 0, 0, 0.78);
+}
+
+:root:not([data-theme='paper']) .maplitho-book-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  border-top-left-radius: 1.5rem;
+  border-bottom-left-radius: 1.5rem;
+  background: linear-gradient(180deg, var(--book-spine), transparent 85%);
+  pointer-events: none;
+}
+
+:root:not([data-theme='paper']) .maplitho-book-sheet .smart-word-token,
+:root:not([data-theme='paper']) .theme-book-scope .smart-word-token {
+  color: var(--book-ink) !important;
+  padding: 0.05rem 0.2rem;
+  border-radius: 0.25rem;
+}
+
+:root:not([data-theme='paper']) .maplitho-book-sheet .smart-word-token:hover,
+:root:not([data-theme='paper']) .theme-book-scope .smart-word-token:hover {
+  background-color: var(--book-accent-soft) !important;
+  color: var(--book-accent-text) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--book-accent-border);
+  text-underline-offset: 3px;
+}
+
+/* Ruled notebook/dictionary list rows */
+.maplitho-ruled-row {
+  border-bottom: 1px solid var(--book-border);
+}
+.maplitho-ruled-row:last-child {
+  border-bottom: none;
+}
+
+/* Maplitho Workbook Adapter (ONLY active in Paper Book theme; dark themes render natively) */
+[data-theme='paper'] .maplitho-workbook {
+  color: #1f1912;
+}
+[data-theme='paper'] .maplitho-workbook .text-white,
+[data-theme='paper'] .maplitho-workbook .text-white\/90,
+[data-theme='paper'] .maplitho-workbook .text-white\/85,
+[data-theme='paper'] .maplitho-workbook .text-white\/80,
+[data-theme='paper'] .maplitho-workbook .text-white\/75,
+[data-theme='paper'] .maplitho-workbook .text-white\/70,
+[data-theme='paper'] .maplitho-workbook .text-slate-100,
+[data-theme='paper'] .maplitho-workbook .text-slate-200 {
+  color: #1f1912 !important;
+}
+[data-theme='paper'] .maplitho-workbook .text-white\/65,
+[data-theme='paper'] .maplitho-workbook .text-white\/60,
+[data-theme='paper'] .maplitho-workbook .text-white\/55,
+[data-theme='paper'] .maplitho-workbook .text-white\/50,
+[data-theme='paper'] .maplitho-workbook .text-white\/45,
+[data-theme='paper'] .maplitho-workbook .text-white\/40,
+[data-theme='paper'] .maplitho-workbook .text-white\/35,
+[data-theme='paper'] .maplitho-workbook .text-white\/30,
+[data-theme='paper'] .maplitho-workbook .text-white\/20,
+[data-theme='paper'] .maplitho-workbook .text-slate-300,
+[data-theme='paper'] .maplitho-workbook .text-slate-400 {
+  color: #5c4e3d !important;
+}
+[data-theme='paper'] .maplitho-workbook .text-amber-200,
+[data-theme='paper'] .maplitho-workbook .text-amber-200\/90,
+[data-theme='paper'] .maplitho-workbook .text-amber-200\/85,
+[data-theme='paper'] .maplitho-workbook .text-amber-200\/80,
+[data-theme='paper'] .maplitho-workbook .text-amber-300,
+[data-theme='paper'] .maplitho-workbook .text-amber-400,
+[data-theme='paper'] .maplitho-workbook .text-orange-200,
+[data-theme='paper'] .maplitho-workbook .text-orange-300,
+[data-theme='paper'] .maplitho-workbook .text-orange-400 {
+  color: #9a3412 !important;
+}
+[data-theme='paper'] .maplitho-workbook .text-indigo-200,
+[data-theme='paper'] .maplitho-workbook .text-indigo-300,
+[data-theme='paper'] .maplitho-workbook .text-indigo-400,
+[data-theme='paper'] .maplitho-workbook .text-sky-200,
+[data-theme='paper'] .maplitho-workbook .text-sky-300,
+[data-theme='paper'] .maplitho-workbook .text-sky-400,
+[data-theme='paper'] .maplitho-workbook .text-cyan-200,
+[data-theme='paper'] .maplitho-workbook .text-cyan-300,
+[data-theme='paper'] .maplitho-workbook .text-cyan-400 {
+  color: #0f5257 !important;
+}
+[data-theme='paper'] .maplitho-workbook .text-emerald-100,
+[data-theme='paper'] .maplitho-workbook .text-emerald-200,
+[data-theme='paper'] .maplitho-workbook .text-emerald-300,
+[data-theme='paper'] .maplitho-workbook .text-emerald-400 {
+  color: #047857 !important;
+}
+[data-theme='paper'] .maplitho-workbook .text-rose-200,
+[data-theme='paper'] .maplitho-workbook .text-rose-300,
+[data-theme='paper'] .maplitho-workbook .text-rose-400,
+[data-theme='paper'] .maplitho-workbook .text-red-300,
+[data-theme='paper'] .maplitho-workbook .text-red-400 {
+  color: #991b1b !important;
+}
+[data-theme='paper'] .maplitho-workbook .bg-white\/\[0\.02\],
+[data-theme='paper'] .maplitho-workbook .bg-white\/\[0\.03\],
+[data-theme='paper'] .maplitho-workbook .bg-white\/\[0\.04\],
+[data-theme='paper'] .maplitho-workbook .bg-white\/\[0\.05\],
+[data-theme='paper'] .maplitho-workbook .bg-white\/5,
+[data-theme='paper'] .maplitho-workbook .bg-white\/8,
+[data-theme='paper'] .maplitho-workbook .bg-white\/10,
+[data-theme='paper'] .maplitho-workbook .bg-black\/20,
+[data-theme='paper'] .maplitho-workbook .bg-black\/30,
+[data-theme='paper'] .maplitho-workbook .bg-black\/35,
+[data-theme='paper'] .maplitho-workbook [class*='bg-\[\#070a12\]'],
+[data-theme='paper'] .maplitho-workbook [class*='bg-gradient-to-br'] {
+  background-color: #f3ead3 !important;
+  background-image: none !important;
+}
+[data-theme='paper'] .maplitho-workbook .bg-indigo-500\/10,
+[data-theme='paper'] .maplitho-workbook .bg-indigo-500\/15,
+[data-theme='paper'] .maplitho-workbook .bg-indigo-500\/20,
+[data-theme='paper'] .maplitho-workbook .bg-indigo-500\/25,
+[data-theme='paper'] .maplitho-workbook .bg-amber-500\/10,
+[data-theme='paper'] .maplitho-workbook .bg-amber-500\/20,
+[data-theme='paper'] .maplitho-workbook .bg-amber-400\/25 {
+  background-color: #efe3c8 !important;
+}
+[data-theme='paper'] .maplitho-workbook .border-white\/5,
+[data-theme='paper'] .maplitho-workbook .border-white\/10,
+[data-theme='paper'] .maplitho-workbook .border-white\/15,
+[data-theme='paper'] .maplitho-workbook .border-white\/20,
+[data-theme='paper'] .maplitho-workbook .border-indigo-400\/25,
+[data-theme='paper'] .maplitho-workbook .border-indigo-400\/30,
+[data-theme='paper'] .maplitho-workbook .border-indigo-500\/25,
+[data-theme='paper'] .maplitho-workbook .border-indigo-500\/30 {
+  border-color: rgba(112, 86, 52, 0.25) !important;
+}
+[data-theme='paper'] .maplitho-workbook input,
+[data-theme='paper'] .maplitho-workbook select,
+[data-theme='paper'] .maplitho-workbook textarea {
+  background-color: #fbf5e6 !important;
+  color: #1f1912 !important;
+  border-color: #cbb793 !important;
+}
+[data-theme='paper'] .maplitho-workbook .bg-indigo-500,
+[data-theme='paper'] .maplitho-workbook .bg-emerald-500,
+[data-theme='paper'] .maplitho-workbook [class*='from-indigo-500'][class*='to-violet-500'] {
+  background-color: #9a3412 !important;
+  background-image: none !important;
+  color: #fbf5e6 !important;
+  border-color: #7c2d12 !important;
+}
+[data-theme='paper'] .maplitho-workbook .bg-indigo-500 *,
+[data-theme='paper'] .maplitho-workbook .bg-emerald-500 *,
+[data-theme='paper'] .maplitho-workbook [class*='from-indigo-500'][class*='to-violet-500'] * {
+  color: #fbf5e6 !important;
+}
+
+/* ============================================================================
+   Theme Adapter for Book Pages & Components in Non-Paper Themes
+   (Obsidian Neon, Warm Library, Midnight Ink, Crimson Velvet, Forest Study)
+   ============================================================================ */
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#fbf5e6\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#fbf5e6\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#fffdf7\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#fffdf7\] {
+  background-color: var(--book-bg) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#fbf5e6\]\/60,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#fbf5e6\]\/60,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#fbf5e6\]\/90,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#fbf5e6\]\/90 {
+  background-color: var(--book-surface) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\]\/40,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\]\/40,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\]\/60,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\]\/60,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\]\/65,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\]\/65,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\]\/70,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\]\/70,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\]\/75,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\]\/75,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f2e8d0\]\/80,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f2e8d0\]\/80,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f3ead3\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f3ead3\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f5edd9\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f5edd9\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#efe3c8\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#efe3c8\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#e8dac0\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#e8dac0\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#e6dac2\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#e6dac2\],
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#f6ecd6\]\/65,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#f6ecd6\]\/65 {
+  background-color: var(--book-surface) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#f2e8d0\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#f2e8d0\]:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#f2e8d0\]\/60:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#f2e8d0\]\/60:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#f2e8d0\]\/65:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#f2e8d0\]\/65:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#f2e8d0\]\/70:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#f2e8d0\]\/70:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#e8dac0\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#e8dac0\]:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#e9dcc0\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#e9dcc0\]:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#e5d6b6\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#e5d6b6\]:hover,
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#efe4cb\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#efe4cb\]:hover {
+  background-color: var(--book-surface-hover) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#9a3412\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#9a3412\] {
+  background-color: var(--book-accent) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#7c2d12\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#7c2d12\]:hover {
+  background-color: var(--book-accent-hover) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#9a3412\]\/10,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#9a3412\]\/10,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#9a3412\]\/12,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#9a3412\]\/12,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#9a3412\]\/15,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#9a3412\]\/15,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#705634\]\/10,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#705634\]\/10,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#705634\]\/12,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#705634\]\/12 {
+  background-color: var(--book-accent-soft) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#0f5257\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#0f5257\] {
+  background-color: var(--book-teal) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .hover\:bg-\[\#0b3e42\]:hover,
+:root:not([data-theme='paper']) .maplitho-book-sheet .hover\:bg-\[\#0b3e42\]:hover {
+  background-color: var(--book-teal-hover) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#0f5257\]\/10,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#0f5257\]\/10,
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#0f5257\]\/12,
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#0f5257\]\/12 {
+  background-color: var(--book-teal-soft) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .bg-\[\#cbb793\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .bg-\[\#cbb793\] {
+  background-color: var(--book-border-strong) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#1f1912\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#1f1912\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#29221a\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#29221a\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#2f261c\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#2f261c\] {
+  color: var(--book-ink) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#3f3528\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#3f3528\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#4e4234\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#4e4234\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#5c4e3d\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#5c4e3d\] {
+  color: var(--book-sub) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#6e5d49\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#6e5d49\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#6e4e2e\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#6e4e2e\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#7a6b58\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#7a6b58\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#8a7b68\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#8a7b68\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#bba681\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#bba681\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#cbb793\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#cbb793\] {
+  color: var(--book-muted) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#8c3b14\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#8c3b14\] {
+  color: var(--book-hindi) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#9a3412\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#9a3412\],
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#7c2d12\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#7c2d12\],
+:root:not([data-theme='paper']) .theme-book-scope .group:hover .group-hover\:text-\[\#9a3412\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .group:hover .group-hover\:text-\[\#9a3412\] {
+  color: var(--book-accent-text) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#0f5257\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#0f5257\],
+:root:not([data-theme='paper']) .theme-book-scope .group:hover .group-hover\:text-\[\#0f5257\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .group:hover .group-hover\:text-\[\#0f5257\] {
+  color: var(--book-teal-text) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#fbf5e6\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#fbf5e6\] {
+  color: var(--book-accent-ink) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#5b21b6\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#5b21b6\] {
+  color: #c4b5fd !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-\[\#166534\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-\[\#166534\] {
+  color: #6ee7b7 !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#cbb793\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#cbb793\],
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#c5b08a\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#c5b08a\],
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#c2ab82\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#c2ab82\],
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#cbb793\]\/40,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#cbb793\]\/40,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#cbb793\]\/60,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#cbb793\]\/60,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#cbb793\]\/70,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#cbb793\]\/70,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#cbb793\]\/80,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#cbb793\]\/80,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#705634\]\/15,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#705634\]\/15,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#705634\]\/20,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#705634\]\/20,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#705634\]\/25,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#705634\]\/25 {
+  border-color: var(--book-border) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .divide-\[\#705634\]\/15 > :not([hidden]) ~ :not([hidden]),
+:root:not([data-theme='paper']) .maplitho-book-sheet .divide-\[\#705634\]\/15 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--book-border) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\],
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/25,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/25,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/30,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/30,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/35,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/35,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/40,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/40,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/45,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/45,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/50,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/50,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#9a3412\]\/60,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#9a3412\]\/60 {
+  border-color: var(--book-accent-border) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\],
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\],
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/20,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/20,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/25,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/25,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/30,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/30,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/35,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/35,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/40,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/40,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/45,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/45,
+:root:not([data-theme='paper']) .theme-book-scope .border-\[\#0f5257\]\/50,
+:root:not([data-theme='paper']) .maplitho-book-sheet .border-\[\#0f5257\]\/50 {
+  border-color: var(--book-teal-border) !important;
+}
+
+/* Readable bright status text inside dark themes */
+:root:not([data-theme='paper']) .theme-book-scope .text-emerald-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-emerald-900,
+:root:not([data-theme='paper']) .theme-book-scope .text-emerald-950,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-emerald-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-emerald-900,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-emerald-950 {
+  color: #6ee7b7 !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-red-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-red-900,
+:root:not([data-theme='paper']) .theme-book-scope .text-red-950,
+:root:not([data-theme='paper']) .theme-book-scope .text-rose-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-rose-900,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-red-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-red-900,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-red-950,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-rose-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-rose-900 {
+  color: #fda4af !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-amber-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-amber-900,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-amber-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-amber-900 {
+  color: #fcd34d !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-purple-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-purple-900,
+:root:not([data-theme='paper']) .theme-book-scope .text-indigo-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-purple-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-purple-900,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-indigo-800 {
+  color: #d8b4fe !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-cyan-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-teal-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-cyan-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-teal-800 {
+  color: #67e8f9 !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope .text-slate-800,
+:root:not([data-theme='paper']) .theme-book-scope .text-slate-900,
+:root:not([data-theme='paper']) .theme-book-scope .text-slate-950,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-slate-800,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-slate-900,
+:root:not([data-theme='paper']) .maplitho-book-sheet .text-slate-950 {
+  color: var(--book-ink) !important;
+}
+:root:not([data-theme='paper']) .theme-book-scope input,
+:root:not([data-theme='paper']) .theme-book-scope select,
+:root:not([data-theme='paper']) .theme-book-scope textarea,
+:root:not([data-theme='paper']) .maplitho-book-sheet input,
+:root:not([data-theme='paper']) .maplitho-book-sheet select,
+:root:not([data-theme='paper']) .maplitho-book-sheet textarea {
+  background-color: var(--book-surface) !important;
+  color: var(--book-ink) !important;
+  border-color: var(--book-border-strong) !important;
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shimmer {
+  animation: shimmerSweep 4s ease-in-out infinite;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
