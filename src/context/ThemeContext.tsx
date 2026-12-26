@@ -9,12 +9,13 @@ export type Theme =
   | 'crimson'
   | 'forest'
   | 'paper'
+  | 'paper-modern'
   | 'light'
   | 'dark'
   | 'system';
 
 export interface ThemeOption {
-  id: 'obsidian' | 'library' | 'midnight' | 'crimson' | 'forest' | 'paper';
+  id: 'obsidian' | 'library' | 'midnight' | 'crimson' | 'forest' | 'paper' | 'paper-modern';
   label: string;
   hindiLabel: string;
   swatch: string;
@@ -28,7 +29,8 @@ export const APP_THEMES: ThemeOption[] = [
   { id: 'midnight', label: 'Midnight Ink', hindiLabel: 'मिडनाइट ब्लू', swatch: '#040814', accent: '#22D3EE' },
   { id: 'crimson', label: 'Crimson Velvet', hindiLabel: 'डार्क रेड', swatch: '#14060A', accent: '#EF4444' },
   { id: 'forest', label: 'Forest Study', hindiLabel: 'ग्रीन स्टडी', swatch: '#05110D', accent: '#10B981' },
-  { id: 'paper', label: 'Paper Book', hindiLabel: 'किताब पेज (Light)', swatch: '#F4EFE6', accent: '#B45309', isLight: true },
+  { id: 'paper', label: 'Paper Book', hindiLabel: 'किताब पेज (Classic)', swatch: '#F4EFE6', accent: '#B45309', isLight: true },
+  { id: 'paper-modern', label: 'Modern Paper', hindiLabel: 'मॉडर्न पेपर (Roboto)', swatch: '#F4EFE6', accent: '#0F5257', isLight: true },
 ];
 
 interface ThemeContextType {
@@ -53,11 +55,12 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   const activeThemeId = normalizeThemeId(theme);
-  const isDark = activeThemeId !== 'paper';
+  const isDark = activeThemeId !== 'paper' && activeThemeId !== 'paper-modern';
 
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute('data-theme', activeThemeId);
+    root.setAttribute('data-paper', isDark ? 'false' : 'true');
 
     if (isDark) {
       root.classList.add('dark');

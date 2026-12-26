@@ -2,7 +2,9 @@
 :root,
 [data-theme='obsidian'] {
   --font-sans: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --font-hindi: 'Noto Sans Devanagari', 'Roboto', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
 
   --app-bg: #06080f;
   --app-surface: #0b0f19;
@@ -200,6 +202,53 @@
 }
 
 [data-theme='paper'] {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Lora', 'Georgia', 'Cambria', 'Times New Roman', serif;
+  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --app-bg: #efe6d3;
+  --app-surface: #e6dac2;
+  --app-card: rgba(251, 245, 230, 0.92);
+  --app-card-strong: #fbf5e6;
+  --app-border: rgba(112, 86, 52, 0.2);
+  --app-text: #1f1912;
+  --app-muted: #5c4e3d;
+
+  --book-bg: #fbf5e6;
+  --book-surface: #f2e8d0;
+  --book-surface-alt: #f3ead3;
+  --book-surface-hover: #e8dac0;
+  --book-border: rgba(112, 86, 52, 0.24);
+  --book-border-strong: #cbb793;
+  --book-spine: rgba(154, 52, 18, 0.45);
+  --book-ink: #1f1912;
+  --book-sub: #4e4234;
+  --book-muted: #7a6b58;
+  --book-accent: #9a3412;
+  --book-accent-hover: #7c2d12;
+  --book-accent-ink: #fbf5e6;
+  --book-accent-text: #9a3412;
+  --book-accent-soft: rgba(154, 52, 18, 0.12);
+  --book-accent-border: rgba(154, 52, 18, 0.3);
+  --book-teal: #0f5257;
+  --book-teal-hover: #0b3e42;
+  --book-teal-text: #0f5257;
+  --book-teal-soft: rgba(15, 82, 87, 0.1);
+  --book-teal-border: rgba(15, 82, 87, 0.25);
+  --book-hindi: #8c3b14;
+
+  --glow-1: rgba(249, 115, 22, 0.07);
+  --glow-2: rgba(16, 185, 129, 0.06);
+  --glow-3: rgba(147, 51, 234, 0.05);
+}
+
+[data-theme='paper-modern'] {
+  --font-sans: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', 'Roboto', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+
   --app-bg: #efe6d3;
   --app-surface: #e6dac2;
   --app-card: rgba(251, 245, 230, 0.92);
