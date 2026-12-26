@@ -76,10 +76,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['Lora', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],
-        hindi: ['Noto Sans Devanagari', 'sans-serif'],
-        mono: ['Fira Code', 'monospace'],
+        sans: ['Roboto', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+        serif: ['Roboto', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+        hindi: ['Noto Sans Devanagari', 'Roboto', 'sans-serif'],
+        mono: ['Roboto Mono', 'monospace'],
       },
       boxShadow: {
         'soft': '0 10px 30px -10px rgba(0, 0, 0, 0.55)',

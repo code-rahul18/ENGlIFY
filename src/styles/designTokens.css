@@ -1,8 +1,8 @@
 /* Englify Multi-Theme Design Tokens */
 :root,
 [data-theme='obsidian'] {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --font-hindi: 'Noto Sans Devanagari', sans-serif;
+  --font-sans: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-hindi: 'Noto Sans Devanagari', 'Roboto', sans-serif;
 
   --app-bg: #06080f;
   --app-surface: #0b0f19;

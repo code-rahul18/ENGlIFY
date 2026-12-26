@@ -17,6 +17,7 @@
   }
 
   body {
+    font-family: var(--font-sans);
     background-color: var(--app-bg);
     color: var(--app-text);
     @apply min-h-screen antialiased transition-colors duration-300 selection:bg-cyan-500/25;
