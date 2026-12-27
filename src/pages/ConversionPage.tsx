@@ -224,7 +224,7 @@ export const ConversionPage: React.FC = () => {
           {/* Printed Book Dialogue Controls & Cast Strip */}
           <div className="rounded-xl bg-[#f2e8d0] border border-[#cbb793]/80 p-3.5 sm:p-4 space-y-3">
             <div className="flex items-center justify-between gap-3 flex-wrap text-xs text-[#4e4234]">
-              <div className="flex items-center gap-3 flex-wrap font-semibold">
+              <span className="inline-flex items-center gap-3 font-semibold">
                 <span className="inline-flex items-center gap-1.5">
                   <Users className="w-3.5 h-3.5 text-[#9a3412]" />
                   {activeScenario.participantsLabel}
@@ -232,11 +232,8 @@ export const ConversionPage: React.FC = () => {
                 <span className="text-[#bba681]">·</span>
                 <span className="inline-flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5 text-[#0f5257]" />
-                  {activeScenario.durationMinutes} min dialogue
+                  {activeScenario.durationMinutes} min
                 </span>
-              </div>
-              <span className="text-[11px] italic text-[#6e5d49]">
-                Tap any English word to inspect meaning
               </span>
             </div>
 
@@ -552,13 +549,10 @@ export const ConversionPage: React.FC = () => {
         /* ── CONVERSATION BOOK TABLE OF CONTENTS (Maplitho Paper) ── */
         <BookPage
           variant="maplitho"
-          runningBookTitle="ENGLIFY · CONVERSATION BOOK"
-          chapterLabel={`Table of Contents · ${CONVERSATION_CATEGORIES.length} Chapters · ${totalPracticed}/${allConversations.length} Practiced`}
+          maxWidthClass="max-w-5xl"
+          chapterLabel={`${CONVERSATION_CATEGORIES.length} Chapters · ${totalPracticed}/${allConversations.length} Practiced`}
           title="Spoken English Conversations"
-          hindiTitle="इंग्लिश बोलचाल की किताब (सभी टॉपिक्स)"
-          subtitle="Pick any chapter below to open its dialogue pages on Maplitho book paper and practice real-life speaking."
-          pageNumber={1}
-          totalPages={1}
+          hindiTitle="इंग्लिश बोलचाल"
           headerActions={
             <button
               type="button"

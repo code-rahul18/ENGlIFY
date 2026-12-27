@@ -1,14 +1,36 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Menu, Search, Flame, Sparkles, Palette, Check } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSmartWord } from '../../context/SmartWordContext';
 import { APP_THEMES, useTheme } from '../../context/ThemeContext';
+import { MAIN_NAV_ITEMS } from '../../config/navigation';
+import { getTenseById } from '../../data/tensesData';
 
 interface HeaderProps {
   onMenuToggle: () => void;
 }
 
+function getCurrentPageLabel(pathname: string): string {
+  if (pathname.startsWith('/tenses/')) {
+    const id = pathname.replace('/tenses/', '').split('/')[0];
+    const tense = getTenseById(id);
+    return tense ? `Tenses · ${tense.name}` : 'Tenses & Grammar';
+  }
+  if (pathname.startsWith('/reading/')) {
+    return 'Reading Story';
+  }
+  if (pathname === '/conversations') {
+    return 'Conversations';
+  }
+  const match = MAIN_NAV_ITEMS.find(
+    (item) => pathname === item.path || pathname.startsWith(`${item.path}/`),
+  );
+  return match?.label ?? 'Vocabulary Hub';
+}
+
 export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
+  const { pathname } = useLocation();
   const { user } = useAuth();
   const { inspectWord } = useSmartWord();
   const { activeThemeId, setTheme } = useTheme();
@@ -35,63 +57,77 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   };
 
   const currentTheme = APP_THEMES.find((t) => t.id === activeThemeId) ?? APP_THEMES[0];
+  const currentPageLabel = getCurrentPageLabel(pathname);
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-[var(--app-surface)]/85 backdrop-blur-xl border-b border-[var(--app-border)] flex items-center justify-between px-4 sm:px-8 lg:px-12 gap-3">
-      {/* Left: Mobile Menu & Quick Word Search */}
-      <div className="flex items-center gap-3 flex-1 max-w-md">
+    <header className="sticky top-0 z-30 h-16 bg-[var(--app-surface)]/95 backdrop-blur-md border-b border-[var(--app-border)] flex items-center justify-between px-4 sm:px-8 lg:px-10 gap-3">
+      {/* Left: Mobile Menu, Active Page Pill & Quick Word Search */}
+      <div className="flex items-center gap-2.5 flex-1 min-w-0">
         <button
+          type="button"
           onClick={onMenuToggle}
-          className="p-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-slate-200 lg:hidden hover:bg-white/10 transition-colors"
+          className="p-2.5 rounded-xl bg-[var(--app-card-strong)] border border-[var(--app-border)] text-[var(--app-text)] lg:hidden hover:bg-[var(--book-surface)] transition-colors shrink-0"
           aria-label="Open navigation menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <form onSubmit={handleSearchSubmit} className="relative flex-1">
-          <Search className="w-4 h-4 text-cyan-400/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        {/* Clear Active Page Pill (never miss which page you are on) */}
+        <div
+          key={pathname}
+          className="animate-active-pill hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[var(--book-accent)] text-[var(--book-accent-ink)] text-xs font-bold shadow-sm shrink-0"
+          title="Current Page"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-current opacity-85" />
+          <span className="truncate max-w-[190px]">{currentPageLabel}</span>
+        </div>
+
+        <form onSubmit={handleSearchSubmit} className="relative flex-1 max-w-xs sm:max-w-sm">
+          <Search className="w-4 h-4 text-[var(--app-muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={quickQuery}
             onChange={(e) => setQuickQuery(e.target.value)}
             placeholder="Search any English word..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-cyan-400/60 transition-all"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-[var(--app-card-strong)] border border-[var(--app-border)] text-sm text-[var(--app-text)] placeholder:text-[var(--app-muted)] focus:outline-none focus:border-[var(--book-accent)] transition-colors"
           />
         </form>
       </div>
 
       {/* Right: Streak, Theme Picker & Smart Word */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
         {user && (
           <div
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-300 text-xs font-extrabold"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--book-accent-soft)] border border-[var(--book-accent-border)] text-[var(--book-accent-text)] text-xs font-bold"
             title="Daily Streak"
           >
-            <Flame className="w-4 h-4 text-orange-400 fill-orange-400 animate-flame" />
+            <Flame className="w-3.5 h-3.5" />
             <span>{user.streak.currentStreak}d</span>
           </div>
         )}
 
-        {/* Multi-Theme Switcher */}
+        {/* Theme Switcher */}
         <div className="relative" ref={menuRef}>
           <button
             type="button"
             onClick={() => setThemeMenuOpen((o) => !o)}
-            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-white transition-all"
+            className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[var(--app-card-strong)] hover:bg-[var(--book-surface)] border border-[var(--app-border)] text-xs font-bold text-[var(--app-text)] transition-colors"
             title="Change Reading Theme"
           >
             <span
-              className="w-3.5 h-3.5 rounded-full border border-white/40 shrink-0"
+              className="w-3.5 h-3.5 rounded-full border border-[var(--app-border)] shrink-0"
               style={{ backgroundColor: currentTheme.accent }}
             />
-            <Palette className="w-3.5 h-3.5 text-purple-300 hidden sm:block" />
-            <span className="hidden md:inline">{currentTheme.label}</span>
+            <Palette className="w-3.5 h-3.5 text-[var(--app-muted)] hidden sm:block" />
+            <span className="text-[11px] sm:text-xs truncate max-w-[78px] sm:max-w-none">
+              {currentTheme.label}
+            </span>
           </button>
 
           {themeMenuOpen && (
-            <div className="animate-pop-in absolute right-0 mt-2 w-64 rounded-2xl bg-[var(--app-card-strong)] border border-[var(--app-border)] shadow-2xl p-2 z-50 space-y-1">
+            <div className="animate-pop-in absolute right-0 mt-2 w-60 rounded-2xl bg-[var(--app-card-strong)] border border-[var(--app-border)] shadow-xl p-2 z-50 space-y-1">
               <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[var(--app-muted)]">
-                Choose Reading Theme
+                Reading Theme
               </div>
               {APP_THEMES.map((t) => {
                 const selected = t.id === activeThemeId;
@@ -103,15 +139,15 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
                       setTheme(t.id);
                       setThemeMenuOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-all ${
+                    className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left transition-colors ${
                       selected
                         ? 'bg-[var(--book-accent-soft)] text-[var(--app-text)] font-bold border border-[var(--book-accent-border)]'
-                        : 'text-[var(--app-muted)] hover:bg-[var(--app-card)] hover:text-[var(--app-text)]'
+                        : 'text-[var(--app-muted)] hover:bg-[var(--book-surface)] hover:text-[var(--app-text)]'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span
-                        className="w-5 h-5 rounded-lg border border-white/25 shrink-0 flex items-center justify-center"
+                        className="w-5 h-5 rounded-lg border border-[var(--app-border)] shrink-0 flex items-center justify-center"
                         style={{ backgroundColor: t.swatch }}
                       >
                         <span
@@ -126,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
                         </div>
                       </div>
                     </div>
-                    {selected && <Check className="w-4 h-4 text-emerald-500 shrink-0" />}
+                    {selected && <Check className="w-4 h-4 text-emerald-600 shrink-0" />}
                   </button>
                 );
               })}
@@ -144,7 +180,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
               inspectWord('resilient');
             }
           }}
-          className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 via-red-600 to-orange-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-lg hover:brightness-110 transition-all active:scale-95"
+          className="px-3.5 py-2 rounded-xl bg-[var(--book-accent)] hover:bg-[var(--book-accent-hover)] text-[var(--book-accent-ink)] font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all active:scale-95"
           title="Instant Smart Word Lookup"
         >
           <Sparkles className="w-3.5 h-3.5" />

@@ -20,6 +20,7 @@ import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { cn } from '../utils/cn';
 import { adminCardClass, adminSubCardClass, adminPrimaryBtnClass, adminSecondaryBtnClass } from '../components/admin/adminTheme';
+import { TopTabBar } from '../components/common/TopTabBar';
 import { AdminVocabTab } from '../components/admin/AdminVocabTab';
 import { AdminModulesTab } from '../components/admin/AdminModulesTab';
 import { AdminStoriesTab } from '../components/admin/AdminStoriesTab';
@@ -95,33 +96,22 @@ export const AdminPage: React.FC = () => {
 
   return (
     <div className="maplitho-book-sheet p-5 sm:p-8 lg:p-10 space-y-6 animate-fade-up pb-10">
-      {/* Executive Admin Header */}
+      {/* Admin Header */}
       <div
         className={adminCardClass(
           isDark,
-          'p-5 sm:p-7 relative overflow-hidden'
+          'p-5 sm:p-6 relative overflow-hidden'
         )}
       >
-        <div
-          className={cn(
-            'pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl',
-            isDark ? 'bg-purple-500/15' : 'bg-amber-500/15'
-          )}
-        />
-
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#9a3412]">
               <ShieldCheck className="w-4 h-4" />
-              <span>Englify Content Studio · Admin CMS</span>
+              <span>Admin Studio</span>
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#1f1912]">
-              Manage Learning Content & Controls
+              Manage Learning Content
             </h1>
-            <p className={cn('text-xs sm:text-sm max-w-2xl', isDark ? 'text-slate-300' : 'text-[#4e4234]')}>
-              Add new vocabulary words, custom topic modules, modal lessons, bilingual stories with quizzes,
-              conversation scenarios, and export/restore JSON backups — changes reflect live across the app.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -154,32 +144,19 @@ export const AdminPage: React.FC = () => {
       </div>
 
       {/* Section Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
-        {ADMIN_TABS.map((tab) => {
+      <TopTabBar
+        activeId={activeTab}
+        onChange={(id) => setActiveTab(id as AdminTabId)}
+        maxWidthClass="max-w-full"
+        items={ADMIN_TABS.map((tab) => {
           const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={cn(
-                'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border whitespace-nowrap transition-all',
-                active
-                  ? isDark
-                    ? 'bg-gradient-to-r from-purple-600/90 to-cyan-600/90 text-[#ffffff] border-purple-400/40 shadow-glow-purple'
-                    : 'bg-[#0f5257] text-[#ffffff] border-[#0f5257] shadow-sm'
-                  : isDark
-                    ? 'bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08]'
-                    : 'bg-[#fbf5e6] border-[#705634]/20 text-[#4e4234] hover:bg-[#f2e8d0]'
-              )}
-            >
-              <Icon className="w-4 h-4" />
-              <span>{tab.label}</span>
-            </button>
-          );
+          return {
+            id: tab.id,
+            label: tab.label,
+            icon: <Icon className="w-3.5 h-3.5" />,
+          };
         })}
-      </div>
+      />
 
       {/* Tab Body */}
       {activeTab === 'overview' && (

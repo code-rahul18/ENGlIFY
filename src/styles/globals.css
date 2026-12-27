@@ -55,24 +55,39 @@
 [data-paper='true'] .text-slate-400 {
   color: #5c5042 !important;
 }
+[data-paper='true'] .bg-white\/\[0\.03\],
 [data-paper='true'] .bg-white\/\[0\.04\],
 [data-paper='true'] .bg-white\/\[0\.05\],
 [data-paper='true'] .bg-white\/\[0\.06\],
+[data-paper='true'] .bg-white\/\[0\.07\],
 [data-paper='true'] .bg-white\/5,
+[data-paper='true'] .bg-white\/8,
 [data-paper='true'] .bg-white\/10 {
   background-color: rgba(120, 95, 65, 0.08) !important;
 }
+[data-paper='true'] .bg-black\/30,
+[data-paper='true'] .bg-black\/20 {
+  background-color: rgba(120, 95, 65, 0.1) !important;
+}
+[data-paper='true'] .border-white\/5,
 [data-paper='true'] .border-white\/10,
+[data-paper='true'] .border-white\/12,
 [data-paper='true'] .border-white\/15 {
   border-color: rgba(120, 95, 65, 0.2) !important;
 }
+[data-paper='true'] .text-slate-500 {
+  color: #7a6b58 !important;
+}
 [data-paper='true'] .text-orange-200\/85,
 [data-paper='true'] .text-orange-200\/90,
-[data-paper='true'] .text-orange-300 {
+[data-paper='true'] .text-orange-300,
+[data-paper='true'] .text-orange-400 {
   color: #b45309 !important;
 }
 [data-paper='true'] .text-cyan-300,
-[data-paper='true'] .text-cyan-200 {
+[data-paper='true'] .text-cyan-200,
+[data-paper='true'] .text-cyan-400,
+[data-paper='true'] .text-cyan-400\/80 {
   color: #0e7490 !important;
 }
 [data-paper='true'] .text-emerald-300,
@@ -80,7 +95,8 @@
   color: #047857 !important;
 }
 [data-paper='true'] .text-purple-300,
-[data-paper='true'] .text-purple-200 {
+[data-paper='true'] .text-purple-200,
+[data-paper='true'] .text-purple-400 {
   color: #6d28d9 !important;
 }
 [data-paper='true'] .text-red-300,
@@ -725,12 +741,31 @@
   }
 }
 
+@keyframes activeTabZoomJump {
+  0% {
+    transform: scale(0.95) translateY(0);
+  }
+  45% {
+    transform: scale(1.06) translateY(-2px);
+  }
+  75% {
+    transform: scale(0.99) translateY(0);
+  }
+  100% {
+    transform: scale(1.02) translateY(0);
+  }
+}
+
 .animate-fade-up {
   animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-pop-in {
   animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-active-pill {
+  animation: activeTabZoomJump 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-shimmer {

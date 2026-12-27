@@ -337,8 +337,8 @@ export const SmartWordModal: React.FC = () => {
                 className={cn(
                   'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-sm transition-all active:scale-95 border',
                   isDark
-                    ? 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 border-cyan-300/50 shadow-glow-aqua hover:brightness-110'
-                    : 'bg-gradient-to-r from-[#0f5257] to-[#0e7490] text-[#ffffff] border-[#0f5257]/40 shadow-md hover:brightness-110'
+                    ? 'bg-[#0f766e] text-white border-teal-500/40 shadow-sm hover:brightness-110'
+                    : 'bg-[#0f5257] text-[#ffffff] border-[#0f5257]/40 shadow-sm hover:brightness-110'
                 )}
               >
                 <Volume2 className={cn('w-4 h-4', isSpeaking && 'animate-pulse')} />
@@ -688,7 +688,7 @@ export const SmartWordModal: React.FC = () => {
                 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 disabled:opacity-60',
                 activeWord.isSaved
                   ? isDark
-                    ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-[#ffffff] border-orange-400/40 shadow-glow-orange'
+                    ? 'bg-amber-600 text-[#ffffff] border-amber-500/40 shadow-sm'
                     : 'bg-amber-600 text-[#ffffff] border-amber-700/40 shadow-sm'
                   : isDark
                     ? 'bg-white/[0.05] text-slate-200 border-white/15 hover:bg-white/[0.1]'
@@ -707,7 +707,7 @@ export const SmartWordModal: React.FC = () => {
                 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 disabled:opacity-60',
                 activeWord.isDifficult
                   ? isDark
-                    ? 'bg-gradient-to-r from-rose-600 to-red-600 text-[#ffffff] border-rose-400/40 shadow-glow-red'
+                    ? 'bg-rose-700 text-[#ffffff] border-rose-500/40 shadow-sm'
                     : 'bg-rose-700 text-[#ffffff] border-rose-800/40 shadow-sm'
                   : isDark
                     ? 'bg-white/[0.05] text-slate-200 border-white/15 hover:bg-white/[0.1]'
@@ -730,7 +730,7 @@ export const SmartWordModal: React.FC = () => {
                   ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
                   : 'bg-emerald-700/15 text-emerald-900 border-emerald-700/35'
                 : isDark
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-[#ffffff] border-emerald-400/40 shadow-glow-emerald hover:brightness-110'
+                  ? 'bg-emerald-700 text-[#ffffff] border-emerald-500/40 shadow-sm hover:brightness-110'
                   : 'bg-emerald-700 text-[#ffffff] border-emerald-800/40 shadow-sm hover:brightness-110'
             )}
           >

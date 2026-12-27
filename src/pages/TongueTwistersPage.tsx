@@ -30,6 +30,7 @@ import { useSpeech } from '../hooks/useSpeech';
 import { sounds } from '../utils/soundEffects';
 import { LocalStorageService } from '../services/storage/localStorageService';
 import { BookPage } from '../components/common/BookPage';
+import { TopTabBar } from '../components/common/TopTabBar';
 import { InteractiveText } from '../components/smart-word/InteractiveText';
 
 type StudioTab = 'twisters' | 'stuck-words';
@@ -764,42 +765,39 @@ export const TongueTwistersPage: React.FC = () => {
         </BookPage>
       ) : (
         /* ── VIEW A: TONGUE TWISTERS & MOST-STUCK WORDS HANDBOOK INDEX ── */
+        <div className="space-y-5">
+          <TopTabBar
+            activeId={activeTab}
+            onChange={(id) => setActiveTab(id as StudioTab)}
+            maxWidthClass="max-w-5xl"
+            items={[
+              { id: 'twisters', label: 'Tongue Twisters', icon: <Sparkles className="w-3.5 h-3.5" />, badge: TONGUE_TWISTERS.length },
+              { id: 'stuck-words', label: 'Most-Stuck Words', icon: <AlertTriangle className="w-3.5 h-3.5" />, badge: MOST_STUCK_WORDS.length, tone: 'teal' },
+            ]}
+          />
+
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
-          runningBookTitle={
-            activeTab === 'twisters'
-              ? 'ENGLIFY · TONGUE TWISTER & FLUENCY LAB'
-              : 'ENGLIFY · MOST-STUCK WORDS PRONUNCIATION GUIDE'
-          }
           chapterLabel={
             activeTab === 'twisters'
-              ? `Pronunciation Gym · ${TONGUE_TWISTERS.length} Twisters · ${progress.masteredIds.length}/${TONGUE_TWISTERS.length} Mastered`
-              : `Tricky Words Drill · ${MOST_STUCK_WORDS.length} High-Trap Words · ${personalStuckList.length} Flagged`
+              ? `${progress.masteredIds.length}/${TONGUE_TWISTERS.length} Mastered`
+              : `${MOST_STUCK_WORDS.length} Words · ${personalStuckList.length} Flagged`
           }
           title={
             activeTab === 'twisters'
               ? activeCategoryMeta
                 ? activeCategoryMeta.name
-                : 'English Tongue Twisters Gym'
-              : 'Words Where Most People Get Stuck'
+                : 'Tongue Twisters'
+              : 'Most-Stuck Words'
           }
           hindiTitle={
             activeTab === 'twisters'
               ? activeCategoryMeta
                 ? activeCategoryMeta.hindiName
-                : 'ज़ीभ की फ्लुएंसी और साफ़ उच्चारण का अभ्यास (Twisters + Stuck Words)'
-              : 'वो इंग्लिश शब्द जहाँ ज़्यादातर लोग बोलते समय अटक जाते हैं'
+                : 'फ़्लुएंसी और उच्चारण अभ्यास'
+              : 'अटकने वाले इंग्लिश शब्द'
           }
-          subtitle={
-            activeTab === 'twisters'
-              ? activeCategoryMeta
-                ? activeCategoryMeta.focusTip
-                : 'Train tongue speed, fix S/SH and V/W slips, and catch the exact words where your speech hesitates.'
-              : 'Master silent letters, syllable stress, and tricky consonant clusters with slow audio and mic checks.'
-          }
-          pageNumber={1}
-          totalPages={1}
           headerActions={
             personalStuckList.length > 0 ? (
               <button
@@ -813,41 +811,6 @@ export const TongueTwistersPage: React.FC = () => {
             ) : undefined
           }
         >
-          {/* Section Switcher: Tongue Twisters vs Most-Stuck Words */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[#f3ead3] border border-[#c5b08a]">
-            <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#fbf5e6] border border-[#cbb793] self-start">
-              <button
-                type="button"
-                onClick={() => setActiveTab('twisters')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
-                  activeTab === 'twisters'
-                    ? 'bg-[#9a3412] text-[#fbf5e6] shadow-sm'
-                    : 'text-[#4e4234] hover:bg-[#f2e8d0]'
-                }`}
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Tongue Twisters ({TONGUE_TWISTERS.length})</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('stuck-words')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
-                  activeTab === 'stuck-words'
-                    ? 'bg-[#0f5257] text-[#fbf5e6] shadow-sm'
-                    : 'text-[#4e4234] hover:bg-[#f2e8d0]'
-                }`}
-              >
-                <AlertTriangle className="w-4 h-4" />
-                <span>Most-Stuck Words ({MOST_STUCK_WORDS.length})</span>
-              </button>
-            </div>
-
-            <p className="text-xs font-medium text-[#5c4e3d]">
-              {activeTab === 'twisters'
-                ? 'Tap "Open Studio" on any twister for 0.7x–1.25x audio, timer & live mic check.'
-                : 'Drill individual words where learners commonly hesitate or mispronounce.'}
-            </p>
-          </div>
 
           {activeTab === 'twisters' ? (
             <>
@@ -1241,6 +1204,7 @@ export const TongueTwistersPage: React.FC = () => {
             </div>
           )}
         </BookPage>
+        </div>
       )}
     </div>
   );

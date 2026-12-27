@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import { BookOpen, Clock, ArrowRight } from 'lucide-react';
 import { StoryCategory } from '../types';
 import { BookPage } from '../components/common/BookPage';
+import { TopTabBar } from '../components/common/TopTabBar';
 import { useAdmin } from '../context/AdminContext';
 
 const STORY_CHAPTERS: {
@@ -50,48 +51,28 @@ export const ReadingStoriesPage: React.FC = () => {
       : stories.filter((s) => s.category === selectedCategory);
 
   return (
-    <div className="w-full py-2 animate-fade-up">
+    <div className="w-full space-y-5 py-2 animate-fade-up">
+      <TopTabBar
+        activeId={selectedCategory}
+        onChange={(id) => setSelectedCategory(id as 'all' | StoryCategory)}
+        maxWidthClass="max-w-5xl"
+        items={STORY_CHAPTERS.map((chap) => ({
+          id: chap.id,
+          label: chap.id === 'all' ? 'All Chapters' : chap.title,
+          badge:
+            chap.id === 'all'
+              ? stories.length
+              : stories.filter((s) => s.category === chap.id).length,
+        }))}
+      />
+
       <BookPage
         variant="maplitho"
-        runningBookTitle="ENGLIFY · ENGLISH STORYBOOK"
-        chapterLabel="Table of Contents · Storybook"
+        maxWidthClass="max-w-5xl"
+        chapterLabel="Storybook"
         title={activeChapter.title}
         hindiTitle={activeChapter.hindi}
-        subtitle={activeChapter.description}
-        pageNumber={1}
-        totalPages={1}
-        headerActions={
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#fbf5e6] border border-[#cbb793] text-xs font-bold text-[#9a3412]">
-            <Sparkles className="w-3.5 h-3.5" />
-            Tap any word inside to translate
-          </span>
-        }
       >
-        {/* Chapter Filter Tabs inside the Printed Book */}
-        <div className="flex items-center gap-2 flex-wrap pb-4 border-b border-[#705634]/20">
-          {STORY_CHAPTERS.map((chap) => {
-            const isActive = chap.id === selectedCategory;
-            const count =
-              chap.id === 'all'
-                ? stories.length
-                : stories.filter((s) => s.category === chap.id).length;
-
-            return (
-              <button
-                key={chap.id}
-                type="button"
-                onClick={() => setSelectedCategory(chap.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold border transition-all ${
-                  isActive
-                    ? 'bg-[#9a3412] text-[#fbf5e6] border-[#9a3412] shadow-sm'
-                    : 'bg-[#f2e8d0] text-[#4e4234] border-[#cbb793] hover:bg-[#e9dcc0]'
-                }`}
-              >
-                {chap.id === 'all' ? 'All Chapters' : chap.title} ({count})
-              </button>
-            );
-          })}
-        </div>
 
         {/* Printed Book Table of Contents List */}
         <div className="divide-y divide-[#705634]/15">

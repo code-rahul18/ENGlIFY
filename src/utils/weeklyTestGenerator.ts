@@ -90,7 +90,7 @@ export const WEEKLY_TEST_MODES: WeeklyTestModeSpec[] = [
     questionCount: 15,
     timeLimitSec: 600,
     bonusXp: 50,
-    accent: 'from-purple-600/90 via-red-600/80 to-orange-500/90',
+    accent: 'bg-[#9a3412]',
   },
   {
     id: 'quick_sprint',
@@ -100,7 +100,7 @@ export const WEEKLY_TEST_MODES: WeeklyTestModeSpec[] = [
     questionCount: 8,
     timeLimitSec: 300,
     bonusXp: 25,
-    accent: 'from-cyan-600/90 to-emerald-600/90',
+    accent: 'bg-[#0f5257]',
   },
   {
     id: 'weak_area_rescue',
@@ -110,7 +110,7 @@ export const WEEKLY_TEST_MODES: WeeklyTestModeSpec[] = [
     questionCount: 10,
     timeLimitSec: null,
     bonusXp: 35,
-    accent: 'from-orange-600/90 to-red-600/90',
+    accent: 'bg-[#9a3412]',
   },
 ];
 

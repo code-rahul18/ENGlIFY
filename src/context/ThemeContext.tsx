@@ -3,19 +3,19 @@ import { LocalStorageService } from '../services/storage/localStorageService';
 import { appConfig } from '../config/appConfig';
 
 export type Theme =
-  | 'obsidian'
+  | 'paper'
   | 'library'
+  | 'obsidian'
   | 'midnight'
   | 'crimson'
   | 'forest'
-  | 'paper'
   | 'paper-modern'
   | 'light'
   | 'dark'
   | 'system';
 
 export interface ThemeOption {
-  id: 'obsidian' | 'library' | 'midnight' | 'crimson' | 'forest' | 'paper' | 'paper-modern';
+  id: 'paper' | 'library';
   label: string;
   hindiLabel: string;
   swatch: string;
@@ -24,13 +24,8 @@ export interface ThemeOption {
 }
 
 export const APP_THEMES: ThemeOption[] = [
-  { id: 'obsidian', label: 'Obsidian Neon', hindiLabel: 'डार्क नियॉन', swatch: '#06080F', accent: '#A855F7' },
-  { id: 'library', label: 'Warm Library', hindiLabel: 'किताब लाइब्रेरी', swatch: '#18120D', accent: '#F97316' },
-  { id: 'midnight', label: 'Midnight Ink', hindiLabel: 'मिडनाइट ब्लू', swatch: '#040814', accent: '#22D3EE' },
-  { id: 'crimson', label: 'Crimson Velvet', hindiLabel: 'डार्क रेड', swatch: '#14060A', accent: '#EF4444' },
-  { id: 'forest', label: 'Forest Study', hindiLabel: 'ग्रीन स्टडी', swatch: '#05110D', accent: '#10B981' },
-  { id: 'paper', label: 'Paper Book', hindiLabel: 'किताब पेज (Classic)', swatch: '#F4EFE6', accent: '#B45309', isLight: true },
-  { id: 'paper-modern', label: 'Modern Paper', hindiLabel: 'मॉडर्न पेपर (Roboto)', swatch: '#F4EFE6', accent: '#0F5257', isLight: true },
+  { id: 'paper', label: 'Paper Book', hindiLabel: 'किताब पेज (Classic)', swatch: '#F4EFE6', accent: '#9A3412', isLight: true },
+  { id: 'library', label: 'Warm Library', hindiLabel: 'वॉर्म लाइब्रेरी', swatch: '#18120D', accent: '#C2410C' },
 ];
 
 interface ThemeContextType {
@@ -44,18 +39,22 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 function normalizeThemeId(theme: Theme): ThemeOption['id'] {
-  if (theme === 'dark' || theme === 'system') return 'obsidian';
-  if (theme === 'light') return 'paper';
-  return APP_THEMES.some((t) => t.id === theme) ? (theme as ThemeOption['id']) : 'obsidian';
+  if (theme === 'library' || theme === 'dark') return 'library';
+  return 'paper';
 }
+
+const THEME_META_COLOR: Record<ThemeOption['id'], string> = {
+  paper: '#EFE6D3',
+  library: '#120E0A',
+};
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
-    return LocalStorageService.getItem<Theme>(appConfig.storageKeys.themePreference, 'obsidian');
+    return LocalStorageService.getItem<Theme>(appConfig.storageKeys.themePreference, 'paper');
   });
 
   const activeThemeId = normalizeThemeId(theme);
-  const isDark = activeThemeId !== 'paper' && activeThemeId !== 'paper-modern';
+  const isDark = activeThemeId === 'library';
 
   useEffect(() => {
     const root = document.documentElement;
@@ -67,6 +66,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     } else {
       root.classList.remove('dark');
     }
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', THEME_META_COLOR[activeThemeId]);
+    }
   }, [activeThemeId, isDark]);
 
   const setTheme = (newTheme: Theme) => {
@@ -75,7 +79,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const toggleTheme = () => {
-    setTheme(isDark ? 'paper' : 'obsidian');
+    setTheme(isDark ? 'paper' : 'library');
   };
 
   return (

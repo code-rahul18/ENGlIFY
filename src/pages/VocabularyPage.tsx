@@ -19,6 +19,7 @@ import { WordItem, VocabCategory } from '../types/vocabulary.types';
 import { useAdmin } from '../context/AdminContext';
 import { VERB_FORMS_BOOK_LIST, VerbFormEntry } from '../data/verbFormsData';
 import { BookPage } from '../components/common/BookPage';
+import { TopTabBar } from '../components/common/TopTabBar';
 import { WordFlashcard } from '../components/vocabulary/WordFlashcard';
 import { WordDetailModal } from '../components/vocabulary/WordDetailModal';
 import { useSpeech } from '../hooks/useSpeech';
@@ -428,11 +429,6 @@ const VocabularyPage: React.FC = () => {
                       </p>
                     </>
                   )}
-                  {word.synonyms.length > 0 && (
-                    <p className="text-[10px] text-[#0f5257] font-semibold pt-0.5">
-                      Syn: {word.synonyms.slice(0, 3).join(', ')}
-                    </p>
-                  )}
                 </div>
 
                 {/* Desktop Row Actions */}
@@ -474,109 +470,48 @@ const VocabularyPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full space-y-6 py-2">
+    <div className="w-full space-y-5 py-2">
       {/* Top Book Mode Switcher Bar */}
-      <div className="max-w-5xl mx-auto flex items-center justify-between gap-3 flex-wrap">
-        <div className="inline-flex items-center gap-1.5 p-1 rounded-2xl bg-[var(--app-card)] border border-[var(--app-border)] flex-wrap">
-          <button
-            type="button"
-            onClick={() => setMode('book')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'book'
-                ? 'bg-[#9a3412] text-[#fbf5e6] shadow-sm'
-                : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
-            }`}
-          >
-            <List className="w-3.5 h-3.5" />
-            Word Book List ({words.length})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMode('verbs')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'verbs'
-                ? 'bg-[#9a3412] text-[#fbf5e6] shadow-sm'
-                : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
-            }`}
-          >
-            <Table2 className="w-3.5 h-3.5" />
-            Verb Forms V1–V3 ({allVerbForms.length})
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMode('chapters')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'chapters'
-                ? 'bg-[#9a3412] text-[#fbf5e6] shadow-sm'
-                : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            Chapters Index
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setFlashcardIndex(0);
-              setMode('daily');
-            }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'daily'
-                ? 'bg-[#0f5257] text-[#fbf5e6] shadow-sm'
-                : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
-            }`}
-          >
-            <Zap className="w-3.5 h-3.5" />
-            Daily Flashcards
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMode('progress')}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'progress'
-                ? 'bg-[#9a3412] text-[#fbf5e6] shadow-sm'
-                : 'text-[var(--app-muted)] hover:text-[var(--app-text)]'
-            }`}
-          >
-            <BarChart2 className="w-3.5 h-3.5" />
-            My Notebook ({notebookWords.length})
-          </button>
-        </div>
-      </div>
+      <TopTabBar
+        activeId={mode}
+        onChange={(id) => {
+          if (id === 'daily') setFlashcardIndex(0);
+          setMode(id as Mode);
+        }}
+        maxWidthClass="max-w-5xl"
+        wrap
+        items={[
+          { id: 'book', label: 'Word Book List', icon: <List className="w-3.5 h-3.5" />, badge: words.length },
+          { id: 'verbs', label: 'Verb Forms V1–V3', icon: <Table2 className="w-3.5 h-3.5" />, badge: allVerbForms.length },
+          { id: 'chapters', label: 'Chapters Index', icon: <Layers className="w-3.5 h-3.5" /> },
+          { id: 'daily', label: 'Daily Flashcards', icon: <Zap className="w-3.5 h-3.5" />, tone: 'teal' },
+          { id: 'progress', label: 'My Notebook', icon: <BarChart2 className="w-3.5 h-3.5" />, badge: notebookWords.length },
+        ]}
+      />
 
       {/* ── VIEW 1 (DEFAULT): ENGLISH BOOK WORD LIST ON MAPLITHO PAPER ── */}
       {mode === 'book' && (
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
-          runningBookTitle="ENGLIFY · ENGLISH-HINDI VOCABULARY BOOK"
           chapterLabel={
             selectedCategory
               ? `Topic · ${selectedCategory.name}`
               : activeShelf
               ? `Chapter · ${activeShelf.title}`
-              : `Complete Word List · ${filteredWords.length} Words`
+              : `Word List · ${filteredWords.length} Words`
           }
           title={
             selectedCategory
               ? selectedCategory.name
               : activeShelf
               ? activeShelf.title
-              : 'English Vocabulary Word List'
+              : 'English Vocabulary'
           }
           hindiTitle={
             activeShelf
               ? activeShelf.hindiTitle
-              : 'इंग्लिश-हिंदी वर्ड लिस्ट (बुक पेज)'
-          }
-          subtitle={
-            selectedCategory
-              ? selectedCategory.description
-              : 'Read like a classic English vocabulary handbook. Click any word for verb forms, 12 tenses, and real dialogues.'
+              : 'इंग्लिश-हिंदी वर्ड लिस्ट'
           }
           pageNumber={bookViewMode === 'page' ? safePage : undefined}
           totalPages={bookViewMode === 'page' ? totalBookPages : undefined}
@@ -630,7 +565,7 @@ const VocabularyPage: React.FC = () => {
         >
           {/* Search & Chapter Filter Bar inside the Maplitho Book */}
           <div className="rounded-xl bg-[#f2e8d0] border border-[#cbb793]/80 p-3.5 space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
               <div className="relative sm:col-span-5">
                 <Search className="w-4 h-4 text-[#7a6b58] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -764,11 +699,9 @@ const VocabularyPage: React.FC = () => {
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
-          runningBookTitle="ENGLIFY · VERB FORMS BOOK (V1 – V2 – V3 – V-ING)"
-          chapterLabel={`Verb Forms Reference · ${filteredVerbForms.length} Verbs`}
-          title="English Verb Forms (V1, V2, V3 & V-ing)"
-          hindiTitle="इंग्लिश वर्ब्स के चारों रूप (V1 – V2 – V3 – V-ing लिस्ट)"
-          subtitle="Printed book-style verb table for tenses and speaking. Tap any verb form to hear its pronunciation."
+          chapterLabel={`Verb Forms · ${filteredVerbForms.length} Verbs`}
+          title="Verb Forms (V1, V2, V3 & V-ing)"
+          hindiTitle="वर्ब्स के चारों रूप"
           pageNumber={safeVerbPage}
           totalPages={totalVerbPages}
           onBack={() => setMode('book')}
@@ -792,7 +725,7 @@ const VocabularyPage: React.FC = () => {
         >
           {/* Search & Irregular/Regular Filter Strip */}
           <div className="rounded-xl bg-[#f2e8d0] border border-[#cbb793]/80 p-3.5 space-y-3">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
               <div className="relative sm:col-span-7">
                 <Search className="w-4 h-4 text-[#7a6b58] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -1077,15 +1010,11 @@ const VocabularyPage: React.FC = () => {
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
-          runningBookTitle="ENGLIFY · VOCABULARY BOOK INDEX"
-          chapterLabel="Table of Contents · 6 Chapters"
-          title="Vocabulary Chapters & Topics"
-          hindiTitle="चैप्टर्स और टॉपिक्स लिस्ट"
-          subtitle="Choose any chapter below to open its vocabulary list on Maplitho paper."
+          chapterLabel="Chapters · 6 Sections"
+          title="Vocabulary Chapters"
+          hindiTitle="चैप्टर्स और टॉपिक्स"
           onBack={() => setMode('book')}
-          backLabel="Back to Word Book List"
-          pageNumber={1}
-          totalPages={1}
+          backLabel="Back to Word List"
         >
           <div className="divide-y divide-[#705634]/15">
             {cms.customCategories.length > 0 && (
@@ -1189,13 +1118,11 @@ const VocabularyPage: React.FC = () => {
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-4xl"
-          runningBookTitle="ENGLIFY · DAILY VOCABULARY PRACTICE"
           chapterLabel="Daily Practice"
           title="Daily Flashcards"
-          hindiTitle="डेली फ्लैशकार्ड प्रैक्टिस"
-          subtitle="Tap the card to flip and test your Hindi & English recall one word at a time."
+          hindiTitle="डेली फ्लैशकार्ड्स"
           onBack={() => setMode('book')}
-          backLabel="Back to Word Book List"
+          backLabel="Back to Word List"
         >
           {dailyWords.length === 0 ? (
             <div className="text-center py-12 space-y-3">
@@ -1229,13 +1156,11 @@ const VocabularyPage: React.FC = () => {
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
-          runningBookTitle="ENGLIFY · MY VOCABULARY NOTEBOOK"
-          chapterLabel="My Personal Notebook"
+          chapterLabel="My Notebook"
           title="Saved & Mastered Words"
-          hindiTitle="मेरी नोटबुक (सेव किए और सीखे हुए वर्ड्स)"
-          subtitle="Review the words you bookmarked, marked difficult, or mastered."
+          hindiTitle="मेरी नोटबुक"
           onBack={() => setMode('book')}
-          backLabel="Back to Word Book List"
+          backLabel="Back to Word List"
         >
           <div className="space-y-6">
             {/* Clean Maplitho Notebook Summary Strip */}

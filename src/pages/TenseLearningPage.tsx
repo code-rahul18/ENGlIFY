@@ -6,7 +6,6 @@ import {
   Bookmark,
   BookmarkCheck,
   BookOpen,
-  Check,
   Languages,
   MessageSquare,
   PenLine,
@@ -26,6 +25,7 @@ import {
   SECTION_ORDER,
 } from '../types/tenses.types';
 import { BookPage } from '../components/common/BookPage';
+import { TopTabBar, TopTabItem } from '../components/common/TopTabBar';
 import { SentenceMakingSection } from '../components/tenses/SentenceMakingSection';
 import { PracticeSection } from '../components/tenses/PracticeSection';
 import { TestSection } from '../components/tenses/TestSection';
@@ -173,38 +173,26 @@ export const TenseLearningPage: React.FC = () => {
   const nextSection =
     currentIdx < SECTION_ORDER.length - 1 ? SECTION_ORDER[currentIdx + 1] : undefined;
 
+  const topSectionTabs: TopTabItem[] = SECTION_ORDER.map((section, idx) => ({
+    id: section,
+    label: `${idx + 1}. ${SECTION_LABELS[section]}`,
+    done: tenseProg.sectionsCompleted.includes(section),
+  }));
+
   return (
     <div className="space-y-5 py-2">
-      {/* Book Chapter Section Stepper */}
-      <div className="max-w-4xl mx-auto flex gap-1.5 overflow-x-auto pb-1 scrollbar-hide">
-        {SECTION_ORDER.map((section, idx) => {
-          const isCurrent = section === activeSection;
-          const isDone = tenseProg.sectionsCompleted.includes(section);
-          return (
-            <button
-              key={section}
-              type="button"
-              onClick={() => handleSelectSection(section)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-all ${
-                isCurrent
-                  ? 'bg-[#9a3412] text-[#fbf5e6] border-[#9a3412] shadow-sm'
-                  : isDone
-                  ? 'bg-[#fbf5e6] text-emerald-800 border-emerald-700/40'
-                  : 'bg-[var(--app-card)] text-[var(--app-muted)] border-[var(--app-border)] hover:text-[var(--app-text)]'
-              }`}
-            >
-              <span className="font-mono text-[10px] opacity-75">{idx + 1}.</span>
-              <span>{SECTION_LABELS[section]}</span>
-              {isDone && !isCurrent && <Check className="w-3 h-3 text-emerald-700" />}
-            </button>
-          );
-        })}
-      </div>
+      {/* Top Section Stepper Bar (auto-scrolls active tab & highlights with smooth zoom-pop) */}
+      <TopTabBar
+        items={topSectionTabs}
+        activeId={activeSection}
+        onChange={(id) => handleSelectSection(id as LearningSection)}
+        maxWidthClass="max-w-5xl"
+      />
 
       {/* Maplitho Cream Paper Book Lesson */}
       <BookPage
         variant="maplitho"
-        runningBookTitle={`TENSES GRAMMAR BOOK · ${tense.category.toUpperCase()}`}
+        maxWidthClass="max-w-5xl"
         chapterLabel={`${tense.category.toUpperCase()} TENSE · ${SECTION_LABELS[activeSection]}`}
         title={tense.name}
         hindiTitle={showHindi ? tense.hindiName : undefined}

@@ -49,6 +49,7 @@ import { Card } from '../components/common/Card';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { InteractiveText } from '../components/smart-word/InteractiveText';
+import { TopTabBar } from '../components/common/TopTabBar';
 
 const HISTORY_STORAGE_KEY = 'englify_translator_history';
 
@@ -310,56 +311,34 @@ export const TranslatorPage: React.FC = () => {
   const checkData = result.englishCheck;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-10 animate-fade-up">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/12 via-purple-600/10 to-orange-500/12 p-6 sm:p-8 shadow-fluid">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-          <div className="space-y-2 max-w-2xl">
-            <div className="flex items-center gap-2 flex-wrap">
-              <Badge variant="aqua" size="sm">
-                <Languages className="w-3.5 h-3.5" />
-                Hinglish ↔ English Studio
-              </Badge>
-              <Badge variant="secondary" size="sm">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Instant Grammar Check
-              </Badge>
+    <div className="max-w-5xl mx-auto space-y-5 pb-10 animate-fade-up">
+      {/* Top Mode Switcher Bar */}
+      <TopTabBar
+        activeId={mode}
+        onChange={(id) => setMode(id as TranslatorMode)}
+        maxWidthClass="max-w-5xl"
+        items={[
+          { id: 'translate', label: 'Translate & Check', icon: <ArrowLeftRight className="w-3.5 h-3.5" /> },
+          { id: 'compare', label: 'Verify My English', icon: <Scale className="w-3.5 h-3.5" />, tone: 'teal' },
+        ]}
+      />
+
+      {/* Simple Header */}
+      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card-strong)] p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[var(--book-accent-text)]">
+              <Languages className="w-3.5 h-3.5" />
+              Hinglish ↔ English
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--app-text)]">
               Translator &amp; Sentence Checker
             </h1>
-            <p className="text-sm text-slate-300 leading-relaxed">
-              Hinglish se natural English banayein ya apni likhi hui English ko Hinglish mein check karein — grammar mistakes, sahi sentence aur bolne ka sahi tareeka turant dekhein.
-            </p>
           </div>
-
-          {/* Mode Switcher */}
-          <div className="flex p-1.5 rounded-2xl bg-black/30 border border-white/10 self-start lg:self-center shrink-0">
-            <button
-              type="button"
-              onClick={() => setMode('translate')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                mode === 'translate'
-                  ? 'bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 shadow-glow-aqua'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <ArrowLeftRight className="w-4 h-4" />
-              <span>Translate &amp; Check</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('compare')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                mode === 'compare'
-                  ? 'bg-gradient-to-r from-purple-600 to-orange-500 text-white shadow-glow-purple'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Scale className="w-4 h-4" />
-              <span>Verify My English</span>
-            </button>
-          </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--book-teal-soft)] border border-[var(--book-teal-border)] text-[var(--book-teal-text)] text-xs font-bold self-start sm:self-center">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            Instant Grammar Check
+          </span>
         </div>
       </div>
 
@@ -507,12 +486,12 @@ export const TranslatorPage: React.FC = () => {
               </div>
 
               {/* Output Panel */}
-              <div className="flex flex-col rounded-2xl bg-gradient-to-br from-white/[0.05] to-cyan-500/[0.04] border border-cyan-400/25 p-4 space-y-3">
+              <div className="flex flex-col rounded-2xl bg-[var(--book-surface)] border border-[var(--book-border)] p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[var(--book-teal-text)]">
                     {direction === 'hinglish-to-en'
                       ? 'Natural English Translation'
-                      : 'Hinglish Meaning (Matlab Check)'}
+                      : 'Hinglish Meaning'}
                   </span>
 
                   <div className="flex items-center gap-2">
@@ -590,16 +569,13 @@ export const TranslatorPage: React.FC = () => {
                     <div className="space-y-2">
                       <InteractiveText
                         text={activeEnglishOutput}
-                        className="text-lg sm:text-xl font-bold text-white leading-relaxed"
+                        className="text-lg sm:text-xl font-bold text-[var(--app-text)] leading-relaxed"
                       />
                       {result.hindiOutput && (
-                        <p className="text-xs text-slate-300 font-hindi">
-                          Hindi sense: <span className="text-slate-100">{result.hindiOutput}</span>
+                        <p className="text-xs text-[var(--app-muted)] font-hindi">
+                          Hindi sense: <span className="text-[var(--app-text)]">{result.hindiOutput}</span>
                         </p>
                       )}
-                      <p className="text-[11px] text-cyan-300/80">
-                        Tip: Kisi bhi English word par click karke uska Hindi meaning &amp; pronunciation dekhein.
-                      </p>
                     </div>
                   ) : (
                     <div className="space-y-2">

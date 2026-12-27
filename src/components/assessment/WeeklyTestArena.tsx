@@ -33,7 +33,6 @@ import { ProgressBar } from '../common/ProgressBar';
 
 interface WeeklyTestArenaProps {
   autoStartRequest?: { mode: WeeklyTestMode; nonce: number } | null;
-  onGoToDashboard: () => void;
 }
 
 const SKILL_FILTERS: { id: QuestionSkillType | 'all'; label: string }[] = [
@@ -53,7 +52,6 @@ function formatTimer(sec: number): string {
 
 export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
   autoStartRequest,
-  onGoToDashboard,
 }) => {
   const navigate = useNavigate();
   const {
@@ -266,12 +264,9 @@ export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
               )}
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black text-white">
+            <h2 className="text-2xl sm:text-3xl font-black text-[var(--app-text)]">
               Choose Your Assessment Mode
             </h2>
-            <p className="text-sm text-slate-400 max-w-2xl">
-              Questions are dynamically drawn from your Vocabulary, 12 Tenses, Modals, Reading Stories, and Conversation Dialogues.
-            </p>
           </div>
 
           <div className="flex items-center gap-4 shrink-0">
@@ -292,8 +287,8 @@ export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
                 onClick={() => setSelectedMode(mode.id)}
                 className={`fluid-card p-6 cursor-pointer flex flex-col justify-between gap-5 transition-all ${
                   isSelected
-                    ? 'border-cyan-400/70 ring-2 ring-cyan-400/30 bg-white/[0.07]'
-                    : 'border-white/10 hover:border-white/25'
+                    ? 'border-[var(--book-accent)] ring-2 ring-[var(--book-accent-border)] bg-[var(--book-accent-soft)]'
+                    : 'border-[var(--app-border)] hover:border-[var(--book-border-strong)]'
                 }`}
               >
                 <div className="space-y-3">
@@ -360,9 +355,9 @@ export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
           <button
             type="button"
             onClick={() => launchSession(selectedMode, focusSkill)}
-            className={`px-7 py-4 rounded-2xl bg-gradient-to-r ${activeSpec.accent} text-white font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-glow-purple hover:brightness-110 transition-all active:scale-95 shrink-0`}
+            className="px-7 py-3.5 rounded-2xl bg-[var(--book-accent)] hover:bg-[var(--book-accent-hover)] text-[var(--book-accent-ink)] font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-sm transition-all active:scale-95 shrink-0"
           >
-            <Play className="w-4 h-4 fill-white" />
+            <Play className="w-4 h-4 fill-current" />
             Begin {activeSpec.title}
           </button>
         </div>
@@ -457,10 +452,10 @@ export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
                   onClick={() => setCurrentIdx(idx)}
                   className={`w-8 h-8 rounded-xl text-xs font-extrabold border transition-all relative ${
                     isCurrent
-                      ? 'bg-cyan-500 text-white border-cyan-300 scale-105 shadow-glow-aqua'
+                      ? 'bg-[var(--book-accent)] text-[var(--book-accent-ink)] border-[var(--book-accent-border)] scale-105 shadow-sm'
                       : isAnswered
-                      ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
-                      : 'bg-white/[0.04] text-slate-400 border-white/10 hover:text-white'
+                      ? 'bg-emerald-700/15 text-emerald-700 border-emerald-700/35'
+                      : 'bg-[var(--app-card-strong)] text-[var(--app-muted)] border-[var(--app-border)] hover:text-[var(--app-text)]'
                   }`}
                 >
                   {idx + 1}
@@ -580,15 +575,15 @@ export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
                     onClick={() => selectOption(currentQuestion.id, idx)}
                     className={`w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-3.5 group ${
                       selected
-                        ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-glow-aqua'
-                        : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-slate-200'
+                        ? 'bg-[var(--book-accent-soft)] border-[var(--book-accent)] text-[var(--app-text)] shadow-sm'
+                        : 'bg-[var(--app-card-strong)] hover:bg-[var(--book-surface)] border-[var(--app-border)] text-[var(--app-text)]'
                     }`}
                   >
                     <span
                       className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black shrink-0 border transition-colors ${
                         selected
-                          ? 'bg-cyan-500 text-white border-cyan-300'
-                          : 'bg-white/[0.06] text-slate-300 border-white/15 group-hover:border-white/30'
+                          ? 'bg-[var(--book-accent)] text-[var(--book-accent-ink)] border-[var(--book-accent-border)]'
+                          : 'bg-[var(--book-surface)] text-[var(--app-muted)] border-[var(--app-border)]'
                       }`}
                     >
                       {letter}
@@ -700,30 +695,23 @@ export const WeeklyTestArena: React.FC<WeeklyTestArenaProps> = ({
                 ? 'Solid Effort — Keep Practicing!'
                 : 'Great Diagnostic — Let’s Fix Weak Spots!'}
             </h2>
-            <p className="text-sm text-slate-300">
-              Completed <strong className="text-white">{lastResult.assessmentTitle}</strong> in{' '}
-              {formatTimer(lastResult.timeTakenSec)}. Your Progress Dashboard, XP, and CEFR trajectory have been updated.
+            <p className="text-sm text-[var(--app-muted)]">
+              Completed <strong className="text-[var(--app-text)]">{lastResult.assessmentTitle}</strong> in{' '}
+              {formatTimer(lastResult.timeTakenSec)}. Your XP and CEFR level have been updated.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
-                onClick={onGoToDashboard}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 text-white text-xs font-extrabold hover:brightness-110 transition-all"
-              >
-                View Progress Dashboard
-              </button>
-              <button
-                type="button"
                 onClick={() => launchSession('weak_area_rescue', 'all')}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/40 text-orange-200 text-xs font-extrabold transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--book-accent)] hover:bg-[var(--book-accent-hover)] text-[var(--book-accent-ink)] text-xs font-extrabold transition-all"
               >
                 <Zap className="w-3.5 h-3.5" /> Rescue Weak Topics
               </button>
               <button
                 type="button"
                 onClick={() => setPhase('lobby')}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-white transition-all"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--app-card-strong)] hover:bg-[var(--book-surface)] border border-[var(--app-border)] text-xs font-bold text-[var(--app-text)] transition-all"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> New Test
               </button>

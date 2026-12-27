@@ -89,14 +89,12 @@ export const StoryReaderPage: React.FC = () => {
     <div className="space-y-8 py-2">
       <BookPage
         variant="maplitho"
-        runningBookTitle={`STORYBOOK · ${story.category.replace('_', ' ').toUpperCase()}`}
         chapterLabel={`${story.cefrLevel} Level · ${story.estimatedReadTimeMinutes} min read`}
         title={story.title}
-        subtitle="Tap any word on the page to see its meaning, Hindi translation & pronunciation."
         pageNumber={currentPage}
         totalPages={totalPages}
         onBack={() => navigate('/reading')}
-        backLabel="All Story Chapters"
+        backLabel="All Stories"
         onPrevPage={
           currentPage > 1
             ? () => {

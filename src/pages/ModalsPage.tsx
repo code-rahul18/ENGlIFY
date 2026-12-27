@@ -34,6 +34,7 @@ import { useAdmin } from '../context/AdminContext';
 import { useSpeech } from '../hooks/useSpeech';
 import { sounds } from '../utils/soundEffects';
 import { BookPage } from '../components/common/BookPage';
+import { TopTabBar } from '../components/common/TopTabBar';
 import { InteractiveText } from '../components/smart-word/InteractiveText';
 import { DailyModalModuleView } from '../components/modals/DailyModalModuleView';
 
@@ -247,7 +248,19 @@ export const ModalsPage: React.FC = () => {
     : [];
 
   return (
-    <div className="w-full py-2">
+    <div className="w-full space-y-5 py-2">
+      {/* Top Section Switcher */}
+      {!showDailyBook && !activeLesson && (
+        <TopTabBar
+          activeId={activeSection}
+          onChange={(id) => switchSection(id as StudioSection)}
+          maxWidthClass="max-w-5xl"
+          items={[
+            { id: 'modals', label: 'Modals', icon: <Layers className="w-3.5 h-3.5" />, badge: allModals.length },
+            { id: 'connectors', label: 'Connectors', icon: <Link2 className="w-3.5 h-3.5" />, badge: ALL_CONNECTORS.length, tone: 'teal' },
+          ]}
+        />
+      )}
       {/* ── VIEW A: DAILY MODAL LESSON BOOK PAGE ── */}
       {showDailyBook ? (
         <BookPage
@@ -636,45 +649,29 @@ export const ModalsPage: React.FC = () => {
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
-          runningBookTitle={
-            activeSection === 'connectors'
-              ? 'ENGLIFY · ENGLISH CONNECTORS GRAMMAR BOOK'
-              : 'ENGLIFY · ENGLISH MODALS GRAMMAR BOOK'
-          }
           chapterLabel={
             activeSection === 'connectors'
-              ? `Connectors Handbook · ${ALL_CONNECTORS.length} Connectors · ${learnedConnectorsTotal}/${ALL_CONNECTORS.length} Learned`
-              : `Modals Handbook · ${allModals.length} Modals · ${learnedTotal}/${allModals.length} Learned`
+              ? `Connectors · ${learnedConnectorsTotal}/${ALL_CONNECTORS.length} Learned`
+              : `Modals · ${learnedTotal}/${allModals.length} Learned`
           }
           title={
             activeSection === 'connectors'
               ? activeConnectorCategory
                 ? activeConnectorCategory.name
-                : 'All English Sentence Connectors'
+                : 'Sentence Connectors'
               : activeCategory
               ? activeCategory.name
-              : 'All English Modal Verbs'
+              : 'Modal Verbs'
           }
           hindiTitle={
             activeSection === 'connectors'
               ? activeConnectorCategory
                 ? activeConnectorCategory.hindiName
-                : 'वाक्यों को जोड़ने वाले शब्द (And, But, Although, Because, However...)'
+                : 'वाक्यों को जोड़ने वाले शब्द'
               : activeCategory
               ? activeCategory.hindiName
-              : 'इंग्लिश मॉडल्स की पूरी किताब (Can, Could, Should, Must...)'
+              : 'इंग्लिश मॉडल्स'
           }
-          subtitle={
-            activeSection === 'connectors'
-              ? activeConnectorCategory
-                ? activeConnectorCategory.comparisonTip
-                : 'Pick a category or tap any connector below to open its book page with uses, examples, comma rules & quiz.'
-              : activeCategory
-              ? activeCategory.comparisonTip
-              : 'Pick a category or tap any modal verb below to open its book page with uses, examples, formulas & quiz.'
-          }
-          pageNumber={1}
-          totalPages={1}
           headerActions={
             <div className="flex items-center gap-2 flex-wrap">
               {activeSection === 'modals' && (
@@ -693,46 +690,11 @@ export const ModalsPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
               >
                 <Table2 className="w-3.5 h-3.5" />
-                {activeSection === 'connectors' ? 'Connectors Cheat Sheet' : 'Cheat Sheet'}
+                Cheat Sheet
               </button>
             </div>
           }
         >
-          {/* ── SECTION SWITCHER: MODALS vs CONNECTORS ── */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-xl bg-[#f3ead3] border border-[#c5b08a]">
-            <div className="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#fbf5e6] border border-[#cbb793] self-start">
-              <button
-                type="button"
-                onClick={() => switchSection('modals')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
-                  activeSection === 'modals'
-                    ? 'bg-[#9a3412] text-[#fbf5e6] shadow-sm'
-                    : 'text-[#4e4234] hover:bg-[#f2e8d0]'
-                }`}
-              >
-                <Layers className="w-4 h-4" />
-                <span>Modals ({allModals.length})</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => switchSection('connectors')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-all ${
-                  activeSection === 'connectors'
-                    ? 'bg-[#0f5257] text-[#fbf5e6] shadow-sm'
-                    : 'text-[#4e4234] hover:bg-[#f2e8d0]'
-                }`}
-              >
-                <Link2 className="w-4 h-4" />
-                <span>Connectors ({ALL_CONNECTORS.length})</span>
-              </button>
-            </div>
-
-            <p className="text-xs font-medium text-[#5c4e3d]">
-              {activeSection === 'modals'
-                ? 'Showing Modal Verbs — switch to Connectors to master linking words.'
-                : 'Showing Sentence Connectors — switch back to Modals anytime.'}
-            </p>
-          </div>
 
           {activeSection === 'modals' ? (
             <>

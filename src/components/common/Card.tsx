@@ -14,10 +14,10 @@ export const Card: React.FC<CardProps> = ({
   const baseStyles = 'rounded-3xl transition-all duration-300 border';
 
   const variants = {
-    default: 'bg-[#0B0F19]/90 border-white/10 shadow-soft',
-    elevated: 'bg-gradient-to-br from-white/[0.06] to-[#0B0F19]/95 border-white/12 shadow-fluid backdrop-blur-xl',
-    interactive: 'fluid-card cursor-pointer hover:border-cyan-400/40',
-    glass: 'bg-white/[0.05] backdrop-blur-xl border-white/12 shadow-fluid',
+    default: 'bg-[var(--app-card-strong)] border-[var(--app-border)] shadow-sm',
+    elevated: 'bg-[var(--app-card-strong)] border-[var(--app-border)] shadow-sm',
+    interactive: 'fluid-card cursor-pointer hover:border-[var(--book-accent-border)]',
+    glass: 'bg-[var(--app-card)] backdrop-blur-md border-[var(--app-border)] shadow-sm',
     fluid: 'fluid-card',
   };
 

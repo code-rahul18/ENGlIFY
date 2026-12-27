@@ -24,13 +24,13 @@ export const Button: React.FC<ButtonProps> = ({
     'inline-flex items-center justify-center font-bold rounded-2xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#06080F] disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.97]';
 
   const variants = {
-    primary: 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:brightness-110 text-white shadow-glow-purple focus:ring-purple-500 border border-purple-400/30',
-    secondary: 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 text-white shadow-glow-emerald focus:ring-emerald-500 border border-emerald-400/30',
-    aqua: 'bg-gradient-to-r from-cyan-500 to-teal-500 hover:brightness-110 text-slate-950 shadow-glow-aqua focus:ring-cyan-400 border border-cyan-300/40',
-    orange: 'bg-gradient-to-r from-orange-500 to-red-600 hover:brightness-110 text-white shadow-glow-orange focus:ring-orange-500 border border-orange-400/30',
-    outline: 'border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] text-slate-100 focus:ring-white/30',
-    ghost: 'bg-transparent hover:bg-white/[0.08] text-slate-300 hover:text-white focus:ring-white/20',
-    danger: 'bg-gradient-to-r from-red-700 to-rose-600 hover:brightness-110 text-white shadow-glow-red focus:ring-red-500 border border-red-400/30',
+    primary: 'bg-[var(--book-accent)] hover:bg-[var(--book-accent-hover)] text-[var(--book-accent-ink)] focus:ring-[var(--book-accent)] border border-[var(--book-accent-border)] shadow-sm',
+    secondary: 'bg-emerald-700 hover:bg-emerald-800 text-white focus:ring-emerald-600 border border-emerald-700/40 shadow-sm',
+    aqua: 'bg-[var(--book-teal)] hover:bg-[var(--book-teal-hover)] text-[#fbf5e6] focus:ring-[var(--book-teal)] border border-[var(--book-teal-border)] shadow-sm',
+    orange: 'bg-[#9a3412] hover:bg-[#7c2d12] text-[#fbf5e6] focus:ring-amber-700 border border-[#7c2d12] shadow-sm',
+    outline: 'border border-[var(--app-border)] bg-[var(--app-card-strong)] hover:bg-[var(--book-surface)] text-[var(--app-text)] focus:ring-[var(--app-border)]',
+    ghost: 'bg-transparent hover:bg-[var(--book-surface)] text-[var(--app-muted)] hover:text-[var(--app-text)] focus:ring-[var(--app-border)]',
+    danger: 'bg-red-700 hover:bg-red-800 text-white focus:ring-red-600 border border-red-700/40 shadow-sm',
   };
 
   const sizes = {

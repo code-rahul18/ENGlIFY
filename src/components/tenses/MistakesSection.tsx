@@ -61,7 +61,7 @@ export const MistakesSection: React.FC<MistakesSectionProps> = ({
           {tense.commonMistakes.map((item, idx) => (
             <div
               key={idx}
-              className="animate-fade-up rounded-3xl bg-gradient-to-br from-amber-500/[0.08] via-white/[0.04] to-white/[0.02] border border-white/15 hover:border-amber-400/35 hover:-translate-y-0.5 backdrop-blur-xl p-4 sm:p-5 space-y-3 transition-all duration-300"
+              className="animate-fade-up rounded-2xl bg-[var(--book-surface)] border border-[var(--book-border)] p-4 sm:p-5 space-y-3 transition-all duration-300"
             >
               <div className="flex items-start gap-2.5 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3">
                 <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />

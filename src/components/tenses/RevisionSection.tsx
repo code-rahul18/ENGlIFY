@@ -65,7 +65,7 @@ export const RevisionSection: React.FC<RevisionSectionProps> = ({
   return (
     <div className="space-y-8">
       {/* 60-Second Cheat Card */}
-      <div className="animate-fade-up relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-500/20 via-violet-500/15 to-emerald-500/15 border border-indigo-400/30 backdrop-blur-xl p-5 sm:p-6 space-y-5 shadow-xl ring-1 ring-inset ring-white/10">
+      <div className="animate-fade-up relative overflow-hidden rounded-2xl bg-[var(--book-surface)] border border-[var(--book-border)] p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2.5">
             <Zap className="w-5 h-5 text-amber-400" />

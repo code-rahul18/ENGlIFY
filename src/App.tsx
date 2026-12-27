@@ -33,7 +33,7 @@ import { TongueTwistersPage } from './pages/TongueTwistersPage';
 // Hinglish <-> English Translator & Sentence Checker Page
 import { TranslatorPage } from './pages/TranslatorPage';
 
-// Weekly Test & Progress Dashboard Page
+// Weekly Test Page
 import { WeeklyProgressPage } from './pages/WeeklyProgressPage';
 
 // Admin Studio CMS Page
@@ -69,9 +69,9 @@ export const App: React.FC = () => {
                             <Route path="/tongue-twisters" element={<TongueTwistersPage />} />
                             {/* Hinglish <-> English Translator & Sentence Checker */}
                             <Route path="/translator" element={<TranslatorPage />} />
-                            {/* Weekly Test & Progress Dashboard */}
-                            <Route path="/progress" element={<WeeklyProgressPage />} />
+                            {/* Weekly Test */}
                             <Route path="/weekly-test" element={<WeeklyProgressPage />} />
+                            <Route path="/progress" element={<Navigate to="/weekly-test" replace />} />
                             {/* Admin Studio CMS */}
                             <Route path="/admin" element={<AdminPage />} />
                           </Route>

@@ -186,7 +186,7 @@ export const PracticeSection: React.FC<PracticeSectionProps> = ({
       </div>
 
       {/* Question Card */}
-      <div className="animate-fade-up rounded-3xl bg-gradient-to-br from-indigo-500/[0.12] via-violet-950/25 to-white/[0.03] border border-indigo-400/25 backdrop-blur-xl p-5 sm:p-6 space-y-5 shadow-xl ring-1 ring-inset ring-white/10">
+      <div className="animate-fade-up rounded-2xl bg-[var(--book-surface)] border border-[var(--book-border)] p-5 sm:p-6 space-y-5 shadow-sm">
         <div className="space-y-2">
           <p className="text-base sm:text-lg font-semibold text-white leading-relaxed">
             {getSafeExercisePrompt(currentExercise)}
