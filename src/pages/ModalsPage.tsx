@@ -9,6 +9,7 @@ import {
   HelpCircle,
   Layers,
   Link2,
+  Printer,
   Sparkles,
   Table2,
   Volume2,
@@ -947,6 +948,9 @@ export const ModalsPage: React.FC = () => {
       {/* Cheat Sheet Modal on Maplitho Paper (adapts to Modals or Connectors) */}
       {showCheatSheet && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Modals and Connectors Cheat Sheet"
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setShowCheatSheet(false)}
         >
@@ -965,13 +969,24 @@ export const ModalsPage: React.FC = () => {
                   Tap any row to open its full book lesson
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowCheatSheet(false)}
-                className="p-2 rounded-lg bg-[#fbf5e6] hover:bg-[#e8dac0] border border-[#cbb793] text-[#1f1912] transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2 print-hide">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#fbf5e6] hover:bg-[#e8dac0] border border-[#cbb793] text-xs font-bold text-[#0f5257] transition-colors"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print / PDF
+                </button>
+                <button
+                  type="button"
+                  aria-label="Close cheat sheet"
+                  onClick={() => setShowCheatSheet(false)}
+                  className="p-2 rounded-lg bg-[#fbf5e6] hover:bg-[#e8dac0] border border-[#cbb793] text-[#1f1912] transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
             <div className="overflow-auto p-5 sm:p-6">

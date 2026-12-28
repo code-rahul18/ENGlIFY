@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Menu, Search, Flame, Sparkles, Palette, Check } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { Menu, Search, Sparkles, Palette, Check, HelpCircle } from 'lucide-react';
 import { useSmartWord } from '../../context/SmartWordContext';
 import { APP_THEMES, useTheme } from '../../context/ThemeContext';
 import { MAIN_NAV_ITEMS } from '../../config/navigation';
 import { getTenseById } from '../../data/tensesData';
+import { openQuickGuide } from '../../utils/dailyProgress';
 
 interface HeaderProps {
   onMenuToggle: () => void;
@@ -31,7 +31,6 @@ function getCurrentPageLabel(pathname: string): string {
 
 export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   const { pathname } = useLocation();
-  const { user } = useAuth();
   const { inspectWord } = useSmartWord();
   const { activeThemeId, setTheme } = useTheme();
   const [quickQuery, setQuickQuery] = useState('');
@@ -94,17 +93,17 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
         </form>
       </div>
 
-      {/* Right: Streak, Theme Picker & Smart Word */}
+      {/* Right: Guide, Theme Picker & Smart Word */}
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        {user && (
-          <div
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--book-accent-soft)] border border-[var(--book-accent-border)] text-[var(--book-accent-text)] text-xs font-bold"
-            title="Daily Streak"
-          >
-            <Flame className="w-3.5 h-3.5" />
-            <span>{user.streak.currentStreak}d</span>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={openQuickGuide}
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-[var(--app-card-strong)] hover:bg-[var(--book-surface)] border border-[var(--app-border)] text-xs font-bold text-[var(--app-text)] transition-colors"
+          title="How to Start Guide"
+        >
+          <HelpCircle className="w-3.5 h-3.5 text-[var(--book-accent-text)]" />
+          <span className="hidden sm:inline">Guide</span>
+        </button>
 
         {/* Theme Switcher */}
         <div className="relative" ref={menuRef}>

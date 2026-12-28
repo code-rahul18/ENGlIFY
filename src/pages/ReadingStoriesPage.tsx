@@ -5,6 +5,7 @@ import { StoryCategory } from '../types';
 import { BookPage } from '../components/common/BookPage';
 import { TopTabBar } from '../components/common/TopTabBar';
 import { useAdmin } from '../context/AdminContext';
+import { getLastStorySession } from '../utils/dailyProgress';
 
 const STORY_CHAPTERS: {
   id: 'all' | StoryCategory;
@@ -49,6 +50,7 @@ export const ReadingStoriesPage: React.FC = () => {
     selectedCategory === 'all'
       ? stories
       : stories.filter((s) => s.category === selectedCategory);
+  const lastStory = getLastStorySession();
 
   return (
     <div className="w-full space-y-5 py-2 animate-fade-up">
@@ -73,6 +75,30 @@ export const ReadingStoriesPage: React.FC = () => {
         title={activeChapter.title}
         hindiTitle={activeChapter.hindi}
       >
+        {/* Resume Last Read Story */}
+        {lastStory && (
+          <div className="rounded-xl bg-[#f2e8d0] border border-[#9a3412]/30 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#9a3412]">
+                Continue Reading
+              </span>
+              <p className="font-serif text-sm sm:text-base font-bold text-[#1f1912]">
+                {lastStory.title} ·{' '}
+                <span className="text-[#0f5257]">
+                  Page {lastStory.page} of {lastStory.totalPages}
+                </span>
+              </p>
+            </div>
+            <Link
+              to={`/reading/${lastStory.storyId}?resume=1`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#9a3412] hover:bg-[#7c2d12] text-[#fbf5e6] text-xs font-bold shrink-0 self-start sm:self-center transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              Resume Story
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        )}
 
         {/* Printed Book Table of Contents List */}
         <div className="divide-y divide-[#705634]/15">

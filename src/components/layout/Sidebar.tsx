@@ -11,11 +11,9 @@ import {
   ShieldCheck,
   Mic,
   X,
-  Flame,
 } from 'lucide-react';
 import { MAIN_NAV_ITEMS, NavItem } from '../../config/navigation';
 import { APP_NAME } from '../../config/constants';
-import { useAuth } from '../../context/AuthContext';
 
 const ICON_MAP: Record<string, React.ElementType> = {
   BookOpen,
@@ -35,8 +33,6 @@ interface SidebarProps {
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
-  const { user } = useAuth();
-
   return (
     <>
       {isOpen && (
@@ -75,7 +71,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           {[
             { key: 'sequence', title: 'Learning' },
             { key: 'evaluate', title: 'Practice Test' },
-            { key: 'system', title: 'Manage' },
           ].map((section) => {
             const items = MAIN_NAV_ITEMS.filter((i) => i.group === section.key);
             if (items.length === 0) return null;
@@ -125,31 +120,23 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
           })}
         </div>
 
-        {user && (
-          <div className="p-3.5 m-3 rounded-2xl bg-[var(--app-card-strong)] border border-[var(--app-border)]">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <img
-                  src={user.avatarUrl}
-                  alt={user.name}
-                  className="w-8 h-8 rounded-full object-cover border border-[var(--app-border)] shrink-0"
-                />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-[var(--app-text)] truncate">
-                    {user.name}
-                  </div>
-                  <div className="text-[11px] text-[var(--app-muted)] font-semibold">
-                    Level {user.stats.currentLevel} · {user.stats.cefrLevel}
-                  </div>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-[var(--book-accent-soft)] border border-[var(--book-accent-border)] text-[var(--book-accent-text)] text-[11px] font-bold shrink-0">
-                <Flame className="w-3 h-3" />
-                {user.streak.currentStreak}d
-              </span>
-            </div>
-          </div>
-        )}
+        {/* Subtle Admin Link at Bottom */}
+        <div className="p-3 border-t border-[var(--app-border)]">
+          <NavLink
+            to="/admin"
+            onClick={onClose}
+            className={({ isActive }) =>
+              `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                isActive
+                  ? 'bg-[var(--book-accent)] text-[var(--book-accent-ink)] font-bold'
+                  : 'text-[var(--app-muted)] hover:bg-[var(--book-surface)] hover:text-[var(--app-text)]'
+              }`
+            }
+          >
+            <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+            <span>Admin Studio</span>
+          </NavLink>
+        </div>
       </aside>
     </>
   );

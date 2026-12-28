@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from '../components/layout/Sidebar';
 import { Header } from '../components/layout/Header';
@@ -6,9 +6,17 @@ import { MobileNav } from '../components/layout/MobileNav';
 import { SmartWordModal } from '../components/smart-word/SmartWordModal';
 import { SentenceInspectorDrawer } from '../components/smart-word/SentenceInspectorDrawer';
 import { ContinueSentencesPrompt } from '../components/tenses/ContinueSentencesPrompt';
+import { QuickGuideModal } from '../components/common/QuickGuideModal';
 
 export const AppLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+  const [guideOpen, setGuideOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const handleOpen = () => setGuideOpen(true);
+    window.addEventListener('englify:open-guide', handleOpen);
+    return () => window.removeEventListener('englify:open-guide', handleOpen);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[var(--app-bg)] text-[var(--app-text)] flex flex-col antialiased relative overflow-x-hidden transition-colors duration-300">
@@ -31,6 +39,7 @@ export const AppLayout: React.FC = () => {
       <SmartWordModal />
       <SentenceInspectorDrawer />
       <ContinueSentencesPrompt />
+      <QuickGuideModal open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 };

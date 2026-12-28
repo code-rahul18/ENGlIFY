@@ -22,6 +22,10 @@ import { BookPage } from '../components/common/BookPage';
 import { TopTabBar } from '../components/common/TopTabBar';
 import { WordFlashcard } from '../components/vocabulary/WordFlashcard';
 import { WordDetailModal } from '../components/vocabulary/WordDetailModal';
+import { VocabCheatSheetModal } from '../components/vocabulary/VocabCheatSheetModal';
+import { DailyStartStrip } from '../components/vocabulary/DailyStartStrip';
+import { QuickVocabCheckModal } from '../components/vocabulary/QuickVocabCheckModal';
+import { markDailyTask } from '../utils/dailyProgress';
 import { useSpeech } from '../hooks/useSpeech';
 
 interface BookShelfGroup {
@@ -106,6 +110,8 @@ const VocabularyPage: React.FC = () => {
   const [flashcardIndex, setFlashcardIndex] = useState(0);
   const [pageNumber, setPageNumber] = useState(1);
   const [selectedWord, setSelectedWord] = useState<WordItem | null>(null);
+  const [showCheatSheet, setShowCheatSheet] = useState(false);
+  const [showQuickCheck, setShowQuickCheck] = useState(false);
 
   // Verb Forms book tab states
   const [verbSearchQuery, setVerbSearchQuery] = useState('');
@@ -471,11 +477,24 @@ const VocabularyPage: React.FC = () => {
 
   return (
     <div className="w-full space-y-5 py-2">
+      {/* Compact 3-Step Daily Practice Strip & Start Guide */}
+      <DailyStartStrip
+        onStartDailyWords={() => {
+          setFlashcardIndex(0);
+          setMode('daily');
+          markDailyTask('wordsDone');
+        }}
+        onStartQuickCheck={() => setShowQuickCheck(true)}
+      />
+
       {/* Top Book Mode Switcher Bar */}
       <TopTabBar
         activeId={mode}
         onChange={(id) => {
-          if (id === 'daily') setFlashcardIndex(0);
+          if (id === 'daily') {
+            setFlashcardIndex(0);
+            markDailyTask('wordsDone');
+          }
           setMode(id as Mode);
         }}
         maxWidthClass="max-w-5xl"
@@ -532,34 +551,44 @@ const VocabularyPage: React.FC = () => {
               : undefined
           }
           headerActions={
-            <div className="inline-flex rounded-xl bg-[#fbf5e6] border border-[#cbb793] p-0.5">
+            <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
-                onClick={() => setBookViewMode('page')}
-                className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                  bookViewMode === 'page'
-                    ? 'bg-[#9a3412] text-[#fbf5e6]'
-                    : 'text-[#5c4e3d] hover:text-[#1f1912]'
-                }`}
+                onClick={() => setShowCheatSheet(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
               >
-                <List className="w-3.5 h-3.5" />
-                Book List
+                <Table2 className="w-3.5 h-3.5" />
+                Cheat Sheet
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setFlashcardIndex(0);
-                  setBookViewMode('cards');
-                }}
-                className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                  bookViewMode === 'cards'
-                    ? 'bg-[#0f5257] text-[#fbf5e6]'
-                    : 'text-[#5c4e3d] hover:text-[#1f1912]'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                Flashcards
-              </button>
+              <div className="inline-flex rounded-xl bg-[#fbf5e6] border border-[#cbb793] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setBookViewMode('page')}
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                    bookViewMode === 'page'
+                      ? 'bg-[#9a3412] text-[#fbf5e6]'
+                      : 'text-[#5c4e3d] hover:text-[#1f1912]'
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" />
+                  Book List
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFlashcardIndex(0);
+                    setBookViewMode('cards');
+                  }}
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                    bookViewMode === 'cards'
+                      ? 'bg-[#0f5257] text-[#fbf5e6]'
+                      : 'text-[#5c4e3d] hover:text-[#1f1912]'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  Flashcards
+                </button>
+              </div>
             </div>
           }
         >
@@ -721,6 +750,16 @@ const VocabularyPage: React.FC = () => {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               : undefined
+          }
+          headerActions={
+            <button
+              type="button"
+              onClick={() => setShowCheatSheet(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              Cheat Sheet
+            </button>
           }
         >
           {/* Search & Irregular/Regular Filter Strip */}
@@ -1015,6 +1054,16 @@ const VocabularyPage: React.FC = () => {
           hindiTitle="चैप्टर्स और टॉपिक्स"
           onBack={() => setMode('book')}
           backLabel="Back to Word List"
+          headerActions={
+            <button
+              type="button"
+              onClick={() => setShowCheatSheet(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              Cheat Sheet
+            </button>
+          }
         >
           <div className="divide-y divide-[#705634]/15">
             {cms.customCategories.length > 0 && (
@@ -1123,6 +1172,16 @@ const VocabularyPage: React.FC = () => {
           hindiTitle="डेली फ्लैशकार्ड्स"
           onBack={() => setMode('book')}
           backLabel="Back to Word List"
+          headerActions={
+            <button
+              type="button"
+              onClick={() => setShowCheatSheet(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              Cheat Sheet
+            </button>
+          }
         >
           {dailyWords.length === 0 ? (
             <div className="text-center py-12 space-y-3">
@@ -1161,6 +1220,16 @@ const VocabularyPage: React.FC = () => {
           hindiTitle="मेरी नोटबुक"
           onBack={() => setMode('book')}
           backLabel="Back to Word List"
+          headerActions={
+            <button
+              type="button"
+              onClick={() => setShowCheatSheet(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              Cheat Sheet
+            </button>
+          }
         >
           <div className="space-y-6">
             {/* Clean Maplitho Notebook Summary Strip */}
@@ -1194,6 +1263,23 @@ const VocabularyPage: React.FC = () => {
         onToggleSave={toggleSave}
         onToggleDifficult={toggleDifficult}
         onMarkMastered={markMastered}
+      />
+
+      <VocabCheatSheetModal
+        open={showCheatSheet}
+        initialTab={mode === 'verbs' ? 'verbs' : 'words'}
+        words={words}
+        verbForms={allVerbForms}
+        onClose={() => setShowCheatSheet(false)}
+        onSelectWord={setSelectedWord}
+        onSpeak={speak}
+      />
+
+      <QuickVocabCheckModal
+        open={showQuickCheck}
+        words={words}
+        onClose={() => setShowQuickCheck(false)}
+        onSpeak={speak}
       />
     </div>
   );

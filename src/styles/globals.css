@@ -780,3 +780,28 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@media print {
+  aside,
+  header,
+  nav {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .print-hide {
+    display: none !important;
+  }
+  [role='dialog'] {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  [role='dialog'] .maplitho-book-sheet {
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

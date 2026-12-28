@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Volume2, Sparkles, CheckCircle2, Languages, Type, Image as ImageIcon } from 'lucide-react';
 import { readingService } from '../services';
 import { StoryItem } from '../types';
@@ -8,9 +8,15 @@ import { BookIllustration } from '../components/reading/BookIllustration';
 import { InteractiveText } from '../components/smart-word/InteractiveText';
 import { useSpeech } from '../hooks/useSpeech';
 import { sounds } from '../utils/soundEffects';
+import {
+  getLastStorySession,
+  markDailyTask,
+  saveLastStorySession,
+} from '../utils/dailyProgress';
 
 export const StoryReaderPage: React.FC = () => {
   const { storyId } = useParams<{ storyId: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [story, setStory] = useState<StoryItem | null>(null);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
@@ -23,15 +29,38 @@ export const StoryReaderPage: React.FC = () => {
 
   useEffect(() => {
     if (storyId) {
-      setCurrentPage(1);
+      const resumeRequested = searchParams.get('resume') === '1';
+      const saved = getLastStorySession();
+      const restoredPage =
+        resumeRequested && saved && saved.storyId === storyId && saved.page > 0
+          ? saved.page
+          : 1;
+      setCurrentPage(restoredPage);
       setShowResults(false);
       setSelectedAnswers({});
       stopSpeaking();
       readingService.getStoryById(storyId).then((res) => {
-        if (res) setStory(res);
+        if (res) {
+          setStory(res);
+          const total = Math.max(1, Math.ceil(res.paragraphs.length / 2));
+          const safePage = Math.min(restoredPage, total);
+          setCurrentPage(safePage);
+          markDailyTask('readDone');
+        }
       });
     }
-  }, [storyId, stopSpeaking]);
+  }, [storyId, searchParams, stopSpeaking]);
+
+  useEffect(() => {
+    if (!story) return;
+    const total = Math.max(1, Math.ceil(story.paragraphs.length / 2));
+    saveLastStorySession({
+      storyId: story.id,
+      title: story.title,
+      page: currentPage,
+      totalPages: total,
+    });
+  }, [story, currentPage]);
 
   if (!story) {
     return (

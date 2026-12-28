@@ -80,6 +80,7 @@ export const TranslatorPage: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [selectedTone, setSelectedTone] = useState<'standard' | 'casual' | 'polite'>('standard');
   const [onlineBoost, setOnlineBoost] = useState<boolean>(true);
+  const [sampleFilter, setSampleFilter] = useState<'all' | 'hinglish-to-en' | 'en-to-hinglish'>('all');
   const [isEnhancing, setIsEnhancing] = useState<boolean>(false);
   const [enhancedResult, setEnhancedResult] = useState<TranslationResult | null>(null);
 
@@ -615,12 +616,38 @@ export const TranslatorPage: React.FC = () => {
             </div>
 
             {/* Quick Try Samples */}
-            <div className="space-y-2 pt-1">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                1-Click Try Examples (Click karke test karein)
+            <div className="space-y-2.5 pt-1">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                  1-Click Try Examples
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {(
+                    [
+                      { id: 'all', label: 'All' },
+                      { id: 'hinglish-to-en', label: 'Hinglish → EN' },
+                      { id: 'en-to-hinglish', label: 'Check My English' },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setSampleFilter(f.id)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                        sampleFilter === f.id
+                          ? 'bg-[var(--book-accent)] text-[var(--book-accent-ink)] border-[var(--book-accent-border)]'
+                          : 'bg-[var(--app-card-strong)] text-[var(--app-muted)] border-[var(--app-border)] hover:text-[var(--app-text)]'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                {TRANSLATOR_SAMPLES.map((sample) => (
+                {TRANSLATOR_SAMPLES.filter(
+                  (s) => sampleFilter === 'all' || s.direction === sampleFilter,
+                ).map((sample) => (
                   <button
                     key={sample.id}
                     type="button"

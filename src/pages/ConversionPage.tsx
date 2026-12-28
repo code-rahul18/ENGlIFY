@@ -25,7 +25,17 @@ import { useAdmin } from '../context/AdminContext';
 import { useSpeech } from '../hooks/useSpeech';
 import { sounds } from '../utils/soundEffects';
 import { BookPage } from '../components/common/BookPage';
+import { TopTabBar } from '../components/common/TopTabBar';
 import { InteractiveText } from '../components/smart-word/InteractiveText';
+
+type SituationFilter = 'all' | 'daily' | 'office' | 'travel';
+
+const SITUATION_GROUPS: { id: SituationFilter; label: string; ids?: ConversationTypeId[] }[] = [
+  { id: 'all', label: 'All Situations' },
+  { id: 'daily', label: 'Daily & Friends', ids: ['daily_life', 'friends_group', 'storytelling'] },
+  { id: 'office', label: 'Office & Interview', ids: ['office_work', 'interview', 'opinions_debate'] },
+  { id: 'travel', label: 'Travel & Calls', ids: ['travel_dining', 'phone_calls'] },
+];
 
 const SPEAKER_INK_BADGE: Record<'A' | 'B' | 'C' | 'D', string> = {
   A: 'bg-[#9a3412]/12 text-[#9a3412] border-[#9a3412]/35',
@@ -46,6 +56,7 @@ export const ConversionPage: React.FC = () => {
   const { allConversations } = useAdmin();
 
   const [selectedTypeId, setSelectedTypeId] = useState<ConversationTypeId | null>(null);
+  const [situationFilter, setSituationFilter] = useState<SituationFilter>('all');
   const [scenarioPageIdx, setScenarioPageIdx] = useState<number>(0);
   const [showStartersModal, setShowStartersModal] = useState(false);
 
@@ -547,6 +558,21 @@ export const ConversionPage: React.FC = () => {
         </BookPage>
       ) : (
         /* ── CONVERSATION BOOK TABLE OF CONTENTS (Maplitho Paper) ── */
+        <div className="space-y-5">
+          <TopTabBar
+            activeId={situationFilter}
+            onChange={(id) => setSituationFilter(id as SituationFilter)}
+            maxWidthClass="max-w-5xl"
+            wrap
+            items={SITUATION_GROUPS.map((g) => ({
+              id: g.id,
+              label: g.label,
+              badge: g.ids
+                ? CONVERSATION_CATEGORIES.filter((c) => g.ids!.includes(c.id)).length
+                : CONVERSATION_CATEGORIES.length,
+            }))}
+          />
+
         <BookPage
           variant="maplitho"
           maxWidthClass="max-w-5xl"
@@ -565,7 +591,10 @@ export const ConversionPage: React.FC = () => {
           }
         >
           <div className="divide-y divide-[#705634]/15">
-            {CONVERSATION_CATEGORIES.map((cat, idx) => {
+            {CONVERSATION_CATEGORIES.filter((cat) => {
+              const activeGroup = SITUATION_GROUPS.find((g) => g.id === situationFilter);
+              return !activeGroup?.ids || activeGroup.ids.includes(cat.id);
+            }).map((cat, idx) => {
               const catScenarios = allConversations.filter(
                 (s) => s.typeId === cat.id,
               );
@@ -645,6 +674,7 @@ export const ConversionPage: React.FC = () => {
             })}
           </div>
         </BookPage>
+        </div>
       )}
 
       {/* Starters Guide Modal on Maplitho Paper */}

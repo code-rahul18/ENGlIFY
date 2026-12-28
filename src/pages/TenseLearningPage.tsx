@@ -10,6 +10,7 @@ import {
   MessageSquare,
   PenLine,
   Sparkles,
+  Table2,
   Volume2,
 } from 'lucide-react';
 import {
@@ -26,6 +27,8 @@ import {
 } from '../types/tenses.types';
 import { BookPage } from '../components/common/BookPage';
 import { TopTabBar, TopTabItem } from '../components/common/TopTabBar';
+import { TenseCheatSheetModal } from '../components/tenses/TenseCheatSheetModal';
+import { markDailyTask } from '../utils/dailyProgress';
 import { SentenceMakingSection } from '../components/tenses/SentenceMakingSection';
 import { PracticeSection } from '../components/tenses/PracticeSection';
 import { TestSection } from '../components/tenses/TestSection';
@@ -91,6 +94,7 @@ export const TenseLearningPage: React.FC = () => {
 
   const [activeSection, setActiveSection] = useState<LearningSection>(initialSection);
   const [showHindi, setShowHindi] = useState(true);
+  const [showCheatSheet, setShowCheatSheet] = useState(false);
   const [exampleTypeFilter, setExampleTypeFilter] = useState<'all' | SentenceType>('all');
   const [exampleLevelFilter, setExampleLevelFilter] = useState<ExampleLevelFilter>('all');
 
@@ -105,6 +109,7 @@ export const TenseLearningPage: React.FC = () => {
       }
       setExampleTypeFilter('all');
       setExampleLevelFilter('all');
+      markDailyTask('tensesDone');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -209,18 +214,28 @@ export const TenseLearningPage: React.FC = () => {
             : undefined
         }
         headerActions={
-          <button
-            type="button"
-            onClick={() => setShowHindi((h) => !h)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-              showHindi
-                ? 'bg-[#9a3412] text-[#fbf5e6] border-[#9a3412]'
-                : 'bg-[#fbf5e6] text-[#4e4234] border-[#cbb793]'
-            }`}
-          >
-            <Languages className="w-3.5 h-3.5" />
-            Hindi: {showHindi ? 'ON' : 'OFF'}
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setShowCheatSheet(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#fbf5e6] hover:bg-[#f2e8d0] border border-[#cbb793] text-xs font-bold text-[#0f5257] shadow-sm transition-colors"
+            >
+              <Table2 className="w-3.5 h-3.5" />
+              Cheat Sheet
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowHindi((h) => !h)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                showHindi
+                  ? 'bg-[#9a3412] text-[#fbf5e6] border-[#9a3412]'
+                  : 'bg-[#fbf5e6] text-[#4e4234] border-[#cbb793]'
+              }`}
+            >
+              <Languages className="w-3.5 h-3.5" />
+              Hindi: {showHindi ? 'ON' : 'OFF'}
+            </button>
+          </div>
         }
       >
         {/* 1. INTRODUCTION (Native Maplitho Textbook Layout) */}
@@ -611,6 +626,11 @@ export const TenseLearningPage: React.FC = () => {
           </div>
         )}
       </BookPage>
+
+      <TenseCheatSheetModal
+        open={showCheatSheet}
+        onClose={() => setShowCheatSheet(false)}
+      />
     </div>
   );
 };
