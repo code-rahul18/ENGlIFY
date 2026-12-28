@@ -60,6 +60,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const root = document.documentElement;
     root.setAttribute('data-theme', activeThemeId);
     root.setAttribute('data-paper', isDark ? 'false' : 'true');
+    root.style.colorScheme = isDark ? 'dark' : 'only light';
 
     if (isDark) {
       root.classList.add('dark');
@@ -70,6 +71,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute('content', THEME_META_COLOR[activeThemeId]);
+    }
+
+    const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaColorScheme) {
+      metaColorScheme.setAttribute('content', isDark ? 'dark' : 'only light');
     }
   }, [activeThemeId, isDark]);
 

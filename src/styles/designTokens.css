@@ -1,6 +1,7 @@
 /* Englify Design Tokens (Paper Book & Warm Library) */
 :root,
 [data-theme='paper'] {
+  color-scheme: only light;
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-serif: 'Lora', 'Georgia', 'Cambria', 'Times New Roman', serif;
   --font-hindi: 'Noto Sans Devanagari', sans-serif;
@@ -49,6 +50,7 @@
 }
 
 [data-theme='library'] {
+  color-scheme: dark;
   --font-sans: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --font-serif: 'Roboto', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
   --font-hindi: 'Noto Sans Devanagari', 'Roboto', sans-serif;
